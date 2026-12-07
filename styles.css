@@ -1,6 +1,6 @@
 /* styles.css: shared by every page (the hockey game has its own).
    A field-survey sheet: warm paper, maroon ink, one vermilion accent, and
-   real contour lines from around Missoula (images/topo.svg) in the header. */
+   Mount Sentinel's real terrain, with the M, in the header and footer. */
 
 :root {
     --paper: #f4eddc;
@@ -85,15 +85,31 @@ header {
     border-bottom: 3px solid var(--accent);
     overflow: hidden;
 }
-header::before, footer::before {
+/* Header and footer art: Mount Sentinel in 40 m elevation bands (images/sentinel-bands.svg,
+   viewBox 300x80, so --w = 300 svg units at scale --s). Both bands draw it at the same scale and
+   pin one point just right of center: the header pins the M (svg 135,29.9), the footer pins the
+   summit (svg 156,56). The M is traced from aerial imagery, squared, and drawn 5x at its real spot. */
+header, footer { --s: calc(max(100vw, 1440px) / 236); --w: calc(var(--s) * 300); }
+header { --x: 135.07; --y: 29.88; --cy: 36px; }
+footer { --x: 156; --y: 56; --cy: 40px; }
+header::before, footer::before, header::after {
     content: "";
     position: absolute; inset: 0;
     background: var(--band-ink);
-    opacity: .16;
-    -webkit-mask: url(images/topo.svg) center 38% / max(100%, 900px) auto no-repeat;
-            mask: url(images/topo.svg) center 38% / max(100%, 900px) auto no-repeat;
+    opacity: .3;
+    -webkit-mask: url(images/sentinel-bands.svg) no-repeat;
+            mask: url(images/sentinel-bands.svg) no-repeat;
+    -webkit-mask-size: var(--w) auto; mask-size: var(--w) auto;
+    -webkit-mask-position: calc(50vw + 72px - var(--s) * var(--x)) calc(var(--cy) - var(--s) * var(--y));
+            mask-position: calc(50vw + 72px - var(--s) * var(--x)) calc(var(--cy) - var(--s) * var(--y));
     pointer-events: none;
 }
+header::after {
+    background: #ffd2c7; opacity: 1;
+    -webkit-mask-image: url(images/sentinel-m.svg); mask-image: url(images/sentinel-m.svg);
+}
+/* Keep text crisp where it crosses contour lines. */
+#branding a, header nav a, .theme-toggle, footer .container { text-shadow: 0 0 3px var(--band), 0 0 10px var(--band); }
 header .container {
     position: relative;
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -118,24 +134,6 @@ header nav a { transition: color .15s ease-out; color: var(--band-ink); text-dec
 header nav ul { align-items: center; }
 header nav a:hover, header nav a[aria-current="page"] { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-/* Homepage header: a taller map band. Mount Sentinel in 40 m elevation bands, with the M
-   (traced from aerial imagery, squared, drawn 5x) at its real location. */
-header.map { min-height: 232px; }
-header.map::before {
-    -webkit-mask: url(images/sentinel-bands.svg) 72% 52% / cover no-repeat;
-            mask: url(images/sentinel-bands.svg) 72% 52% / cover no-repeat;
-    opacity: .6;
-}
-header.map::after {
-    content: ""; position: absolute; inset: 0; background: #ffd2c7; pointer-events: none;
-    -webkit-mask: url(images/sentinel-m.svg) 72% 52% / cover no-repeat;
-            mask: url(images/sentinel-m.svg) 72% 52% / cover no-repeat;
-}
-.map-note {
-    position: absolute; right: max(20px, calc((100% - 68rem) / 2)); bottom: 14px; margin: 0;
-    font: var(--fs-xs)/1.4 var(--mono); letter-spacing: .04em; color: var(--band-ink); opacity: .8; text-align: right;
-}
-@media (max-width: 700px) { header.map { min-height: 250px; } .map-note { left: 16px; right: 16px; text-align: left; } }
 
 main { flex: 1; padding: 64px 0 88px; }
 
@@ -234,7 +232,6 @@ footer {
     font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .03em;
     border-top: 3px solid var(--accent);
 }
-footer::before { opacity: .1; -webkit-mask-position: center 75%; mask-position: center 75%; }
 footer .container { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 26px 0; }
 footer a, footer .links a { color: #fff; }
 footer a:hover { color: #ffd2c7; }
