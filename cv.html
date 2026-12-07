@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Petrona:ital,wght@0,400;0,600;1,400&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="styles.css?v=13">
     <script src="theme.js?v=1"></script>
 </head>
 <body>
@@ -58,9 +58,18 @@
                     <div>
                         <h3>BS, Computer Science and Mathematical Sciences</h3>
                         <p class="meta">University of Montana | December 2025 | double major</p>
-                        <p>Simulation modeling, machine learning, big data analysis, number theory and linear algebra.</p>
+                        <p>Coursework: simulation modeling, machine learning, big data analysis, number theory, linear algebra.</p>
                     </div>
                 </div>
+
+                <h2>Skills</h2>
+                <dl class="skills">
+                    <dt>Languages</dt><dd>Python, JavaScript, Java, HTML, and CSS</dd>
+                    <dt>Geospatial</dt><dd>Network kernel density, spatial autocorrelation and regression, GeoPandas, rasterio, GDAL, QGIS, Leaflet, MapLibre GL, and PMTiles</dd>
+                    <dt>Machine learning and statistics</dt><dd>Archetypal analysis, Gaussian processes, encoding and decoding models, dynamic correlations (timecorr), permutation testing, numerical linear algebra</dd>
+                    <dt>Libraries</dt><dd>PyTorch and GPyTorch, scikit-learn, statsmodels, nilearn, NumPy and SciPy, Matplotlib</dd>
+                    <dt>Tools</dt><dd>Git, uv, conda, Make, Linux, Slurm, Apptainer, CUDA, Django, D3, Observable</dd>
+                </dl>
 
                 <h2>Research</h2>
                 <div class="cv-row">
@@ -69,10 +78,11 @@
                         <h3>Graduate Researcher</h3>
                         <p class="meta"><a href="https://the-brain-lab.github.io/brAIn_lab_website/index.html">Dr. Lucy Owen's lab</a> | University of Montana</p>
                         <ul>
-                            <li>Built the analysis pipeline for a first-author paper on multi-subject archetypal analysis (MS-AA) of naturalistic fMRI from 87 participants: fits at every model order in two orientations (up to 700 components, 10 seeds each), participant-held-out decoding, PCA benchmarks and simulations, run at scale on the University of Montana's Hellgate HPC cluster with Slurm and Apptainer.</li>
-                            <li>Released that pipeline as a reproducible, tested package (<a href="https://github.com/the-brAIn-lab/msaa-paper">msaa-paper</a>) with pinned environments and Make targets that rebuild every figure and source table from the archived data.</li>
-                            <li>Ported SuperEEG, my advisor's doctoral project, to GPyTorch and modern Python 3.12 / NumPy 2 (<a href="https://github.com/benolivr/supereeg-gpyt">supereeg-gpyt</a>), so its Gaussian process models build on the GPU, and wrote a converter for files in the old format.</li>
-                            <li>Thesis project: combining MS-AA with <a href="https://github.com/ContextLab/timecorr">timecorr</a> to look for time-varying patterns of brain coordination shared across people. Dataset selection in progress.</li>
+                            <li>Built the analysis pipeline for a first-author paper on multi-subject archetypal analysis (MS-AA) of naturalistic fMRI from 87 participants: model fits up to 700 components over 10 seeds, participant-held-out decoding, PCA benchmarks, and simulations.</li>
+                            <li>Ran the pipeline at scale on the University of Montana's Hellgate HPC cluster with Slurm and Apptainer containers.</li>
+                            <li>Released it as a tested package (<a href="https://github.com/the-brAIn-lab/msaa-paper">msaa-paper</a>) with pinned environments and Make targets that rebuild every figure and table from the archived data.</li>
+                            <li>Ported the SuperEEG Gaussian process package to GPyTorch, Python 3.12, and NumPy 2 (<a href="https://github.com/benolivr/supereeg-gpyt">supereeg-gpyt</a>) so its models build on the GPU, and wrote a converter for files in the old format.</li>
+                            <li>Thesis: combining MS-AA with <a href="https://github.com/ContextLab/timecorr">timecorr</a> to look for time-varying patterns of brain coordination shared across people.</li>
                         </ul>
                     </div>
                 </div>
@@ -80,10 +90,10 @@
                     <div class="when">Fall 2026</div>
                     <div>
                         <h3>Where and when Montana drivers hit deer</h3>
-                        <p class="meta">Graduate project, CSCI 502 Geospatial Data Science | <a href="https://benoliver.dev/deer/">benoliver.dev/deer</a> | <a href="https://github.com/benolivr/deer">code</a></p>
+                        <p class="meta">Graduate project, CSCI 502 Geospatial Data Science | <a href="https://benoliver.dev/deer/">benoliver.dev/deer</a> | <a href="https://github.com/benolivr/deer">github.com/benolivr/deer</a></p>
                         <ul>
-                            <li>Mapped deer carcasses per vehicle mile driven on 160 m lixels of Montana's state highways (2016-2025), from MDT carcass records, traffic counts and monthly adjustment factors, with a kernel that narrows in rugged terrain.</li>
-                            <li>Backtested hotspot methods out of sample (train 2016-2021, test 2022-2025) and checked the results against police-reported animal crashes, traffic-count error and how carefully each maintenance section records pickups.</li>
+                            <li>Mapped deer carcasses per vehicle mile driven on 160 m lixels of Montana's state highways (2016-2025), from MDT carcass records, traffic counts, and monthly adjustment factors, with a kernel that narrows in rugged terrain.</li>
+                            <li>Backtested hotspot methods out of sample (train 2016-2021, test 2022-2025) and checked the results against police-reported animal crashes, traffic-count error, and how carefully each maintenance section records pickups.</li>
                             <li>Found roads with their own seasons using permutation tests with FDR control and k-means on monthly rates, and compared rates inside and outside FWP hunting zones with stratified Mantel-Haenszel ratios and a route bootstrap.</li>
                             <li>Published it as an interactive MapLibre map served from PMTiles, with a methods page whose every number rebuilds from Make targets.</li>
                         </ul>
@@ -103,28 +113,33 @@
                     <div class="when">Aug - Dec 2026</div>
                     <div>
                         <h3>Teaching Assistant, CSCI 447/547 Machine Learning</h3>
-                        <p class="meta">University of Montana | instructor Dr. Lucy Owen | undergraduate and graduate sections</p>
-                        <p>An applied introduction to machine learning, from regression and classification through neural networks, clustering and reinforcement learning, taught through in-class hackathons and two Kaggle competitions.</p>
+                        <p class="meta">University of Montana | instructor of record Dr. Lucy Owen | undergraduate and graduate sections</p>
                         <ul>
-                            <li>Refactoring and leading all ten <a href="https://github.com/lucywowen/csci547_ML">in-class hackathons</a>: scikit-learn basics, KNN, linear and ridge regression, naive Bayes, neural networks, SVMs, clustering, PCA and recommender systems.</li>
-                            <li>Guest lecture at the end of the semester.</li>
+                            <li>Taught class sessions all semester alongside the instructor.</li>
+                            <li>Refactored and led all ten <a href="https://github.com/lucywowen/csci547_ML">in-class hackathons</a>: scikit-learn basics, KNN, linear and ridge regression, naive Bayes, neural networks, SVMs, clustering, PCA, recommender systems, and reinforcement learning.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="cv-row">
+                    <div class="when">Aug 2026 - present</div>
+                    <div>
+                        <h3>Student Coordinator, Math Learning Center</h3>
+                        <p class="meta">University of Montana | <a href="https://www.umt.edu/math/undergraduate/all-students/free-tutoring.php">drop-in tutoring center</a> with 15-25 tutors and about 4,000-4,500 student visits a semester</p>
+                        <ul>
+                            <li>One of three student coordinators who run the center with its faculty director.</li>
+                            <li>Hire, interview, train, and schedule tutors, and handle payroll.</li>
+                            <li>Plan and deliver required staff trainings: Title IX, mandatory reporting, and fire safety.</li>
+                            <li>Trialed evening drop-in tutoring over Zoom, 7-9 pm.</li>
                         </ul>
                     </div>
                 </div>
                 <div class="cv-row">
                     <div class="when">Jan 2023 - present</div>
                     <div>
-                        <h3>Math Learning Center</h3>
-                        <p class="meta">University of Montana | student coordinator from August 2026, tutor from January 2023</p>
-                        <p>The <a href="https://www.umt.edu/math/undergraduate/all-students/free-tutoring.php">Math Learning Center</a> offers free drop-in tutoring from 15-25 tutors, and sees about 4,000-4,500 student visits a semester.</p>
-                        <p><strong>Student coordinator.</strong> One of three students on the leadership team that runs the center with its faculty director.</p>
+                        <h3>Math Tutor, Math Learning Center</h3>
+                        <p class="meta">University of Montana</p>
                         <ul>
-                            <li>Hire, interview, train and schedule tutors, and handle payroll.</li>
-                            <li>Plan and deliver required staff trainings, including Title IX, mandatory reporting and fire safety.</li>
-                            <li>Trialed evening drop-in tutoring over Zoom, 7-9 pm.</li>
-                        </ul>
-                        <p><strong>Tutor.</strong> Drop-in tutoring for every 000- and 100-level math course, from prealgebra through Calculus II, plus Calculus III, linear algebra, discrete math and intro to abstract math.</p>
-                        <ul>
+                            <li>Drop-in tutoring for every 000- and 100-level math course, plus Calculus III, linear algebra, discrete math, and intro to abstract math.</li>
                             <li>Proctor make-up exams and quizzes for the math department.</li>
                         </ul>
                     </div>
@@ -134,11 +149,11 @@
                     <div>
                         <h3>Griz Esports Broadcasting Intern</h3>
                         <p class="meta">University of Montana | Missoula</p>
-                        <p>The program's first-ever broadcasting intern, so I set up its broadcasts from scratch.</p>
                         <ul>
+                            <li>Set up the program's broadcasts from scratch as its first broadcasting intern.</li>
                             <li>Designed the graphical overlays and built OBS workflows for running scoreboards from an Elgato Stream Deck.</li>
                             <li>Ran production, audio and video, and cast matches, often at the same time.</li>
-                            <li>Planned and ran a two-day, 12-team Rocket League LAN tournament with eight universities from six states, including Oregon, Washington State and Colorado State.</li>
+                            <li>Planned and ran a two-day, 12-team LAN tournament with eight universities from six states, including Oregon, Washington State, and Colorado State.</li>
                             <li>Recruited the teams and secured subsidized hotel rooms and a sponsored prize pool, including $1,500 in scholarships for the winning team.</li>
                         </ul>
                     </div>
@@ -149,8 +164,7 @@
                     <div class="when">Nov 2026</div>
                     <div>
                         <h3><a href="https://www.umt.edu/news/2026/11/112326hits.php">UM Student Maps Montana Hot Spots for Vehicle-Deer Collisions</a></h3>
-                        <p class="meta">UM News Service</p>
-                        <p>Feature story on my statewide map of deer-vehicle collision hot spots, built from MDT carcass-removal records, and what it suggests about where wildlife crossings belong. Class project for CSCI 502 Geospatial Data Science.</p>
+                        <p class="meta">UM News Service | feature on my CSCI 502 deer-collision map</p>
                     </div>
                 </div>
                 <div class="cv-row">
@@ -158,7 +172,7 @@
                     <div>
                         <h3>Outstanding Leadership and Service in Inclusive Excellence</h3>
                         <p class="meta">University of Montana | Week of Excellence</p>
-                        <p>Campus-wide award recognizing my work with Griz Esports. Nominated by my supervisor and chosen by a committee of faculty and staff as one of three recipients from among all student employees and club members at the university.</p>
+                        <p>For work with Griz Esports. One of three recipients chosen campus-wide from all student employees and club members.</p>
                     </div>
                 </div>
                 <div class="cv-row">
@@ -168,15 +182,6 @@
                         <p class="meta">University of Montana | renewed each semester from spring 2022 through fall 2025</p>
                     </div>
                 </div>
-
-                <h2>Skills</h2>
-                <dl class="skills">
-                    <dt>Languages</dt><dd>Python, JavaScript, Java, HTML and CSS</dd>
-                    <dt>Geospatial</dt><dd>Network kernel density, spatial autocorrelation and regression, GeoPandas, rasterio, GDAL, QGIS, Leaflet, MapLibre GL and PMTiles</dd>
-                    <dt>Machine learning and statistics</dt><dd>Archetypal analysis, Gaussian processes, encoding and decoding models, dynamic correlations (timecorr), permutation testing, numerical linear algebra</dd>
-                    <dt>Libraries</dt><dd>PyTorch and GPyTorch, scikit-learn, statsmodels, nilearn, NumPy and SciPy, Matplotlib</dd>
-                    <dt>Tools</dt><dd>Git, uv, Make, Linux, Slurm, Apptainer, CUDA, Django, D3, Observable</dd>
-                </dl>
 
                 <h2>Other</h2>
                 <p>Rocket League: Big Sky Conference champion (2022, 2023) and NECC champion (2024) with Griz Esports.</p>

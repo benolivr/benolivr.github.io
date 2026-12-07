@@ -268,26 +268,36 @@ footer .links { gap: 4px 16px; color: inherit; }
 }
 
 /* ---------- Print (used to build cv.pdf) ---------- */
+/* Plain on paper: one installed sans in black (embeds as TrueType, which parsers read
+   cleanly), no colour or ornaments, dates on the title line so each entry reads in one pass. */
 @media print {
     @page { size: letter; margin: 0.5in 0.6in; }
-    body { background: #fff; font-size: 9.5pt; line-height: 1.25; display: block; min-height: 0; }
+    body { background: #fff; color: #000; font: 10pt/1.25 Carlito, Calibri, "Liberation Sans", Arial, sans-serif; display: block; min-height: 0; }
     header, footer, .screen-only { display: none; }
     .print-only { display: block; }
     main { padding: 0; }
-    main * { animation: none !important; }
+    main * { animation: none !important; font-family: inherit; letter-spacing: 0; color: #000; }
     .container { width: auto; }
-    a { color: var(--ink); text-decoration: none; }
-    h1 { font-size: 22pt; margin-bottom: 4px; }
-    h2 { margin: 12px 0 6px; font-size: 7.5pt; break-after: avoid; }
-    h2::before { width: 6px; height: 6px; }
-    h3 { font-size: 11pt; margin-bottom: 1px; }
-    .meta, .cv-row .when, dl.skills dt { font-size: 7pt; margin-bottom: 3px; }
-    .cv-row { grid-template-columns: 7rem minmax(0, 1fr); margin-bottom: 8px; }
+    .meta, .cv-row .when, dl.skills dt, .cv-contact { font-family: inherit; letter-spacing: 0; color: #000; }
+    a { text-decoration: none; }
+    h1 { font-size: 20pt; font-weight: 700; line-height: 1.1; margin-bottom: 2px; }
+    .cv-contact { font-size: 9.5pt; margin-bottom: 4px; }
+    h2 { display: block; font-size: 10.5pt; font-weight: 700; letter-spacing: .04em; margin: 12px 0 5px; padding-bottom: 1px; border-bottom: .75pt solid #000; break-after: avoid; }
+    h2::before, h2::after { content: none; }
+    h3 { font-size: 10.5pt; font-weight: 700; margin-bottom: 0; }
+    .meta { font-size: 10pt; font-style: italic; margin-bottom: 2px; }
+    .cv-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; margin-bottom: 7px; }
+    .cv-row .when { grid-area: 1 / 2; font-size: 10pt; padding-top: 1px; white-space: nowrap; text-align: right; }
+    .cv-row > div:not(.when) { grid-area: 1 / 1; }
     .cv-row h3, .cv-row .meta { break-after: avoid; }
     .cv-row li, .cv-row p { break-inside: avoid; }
-    .cv-row .when { padding-top: 2px; }
-    .cv-row p, .cv-row ul { margin-bottom: 3px; }
-    .entry li, .cv-row li { margin-bottom: 1px; }
-    dl.skills { grid-template-columns: 7rem minmax(0, 1fr); gap: 2px 24px; break-inside: avoid; }
-    p { margin-bottom: 6px; }
+    .cv-row p, .cv-row ul { margin-bottom: 2px; }
+    .cv-row li { margin-bottom: 1px; }
+    /* One line of text per row ("Geospatial: ..."): in a grid, parsers read every label, then every list. */
+    dl.skills { display: block; break-inside: avoid; }
+    dl.skills dt { display: inline; font-size: 10pt; font-weight: 700; padding-top: 0; }
+    dl.skills dt::after { content: ": "; }
+    dl.skills dd { display: inline; margin: 0; }
+    dl.skills dd::after { content: "\A"; white-space: pre; }
+    p { margin-bottom: 4px; }
 }
