@@ -15,7 +15,10 @@
     <meta property="og:image:alt" content="Ben Oliver: machine learning for cognitive neuroscience">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2370002e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EBO%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Petrona:ital,wght@0,400;0,600;1,400&family=Young+Serif&display=swap">
+    <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
     <header>
@@ -34,7 +37,9 @@
 
     <main>
         <div class="container">
+            <div class="home">
             <div class="prose">
+                <p class="coords">Missoula, Montana | 46.87 N, 113.99 W</p>
                 <div class="intro">
                     <h1>Hi, I'm Ben.</h1>
                     <p class="lede">I'm a Master's student in computer science at the University of Montana, working in <a href="https://the-brain-lab.github.io/brAIn_lab_website/index.html">Dr. Lucy Owen's lab</a> on machine learning for cognitive neuroscience.</p>
@@ -42,6 +47,9 @@
                 </div>
                 <p>I finished my BS at UM in December 2025 with a double major in computer science and mathematical sciences, focusing on simulation modeling, machine learning, number theory and linear algebra. Outside the lab, I follow hockey closely, and it's behind most of my side projects.</p>
                 <p>After I finish my MS in December 2027, I'd like to work in industry, ideally exploring applied machine learning techniques in the healthcare industry. I'm happy to relocate if necessary, as I have lived in 4 countries and 9 states. Down the road, I'm interested in exploring a potential PhD.</p>
+            </div>
+
+            <aside class="rail" aria-label="Contact and news">
                 <p class="links">
                     <a href="mailto:benoliver47@gmail.com">benoliver47@gmail.com</a>
                     <a href="https://github.com/benolivr">GitHub</a>
@@ -51,11 +59,13 @@
 
                 <div class="press">
                     <p class="label">In the news | November 2026</p>
-                    <h3><a href="https://www.umt.edu/news/2026/11/112326hits.php">UM Student Maps Montana Hot Spots for Vehicle-Deer Collisions</a></h3>
+                    <h2><a href="https://www.umt.edu/news/2026/11/112326hits.php">UM Student Maps Montana Hot Spots for Vehicle-Deer Collisions</a></h2>
                     <p class="meta">UM News Service</p>
                     <p>The University of Montana wrote about my <a href="deer/">deer-collision map</a>: where Montana's riskiest roads are, why they follow rivers, and where wildlife crossings seem to be working.</p>
                 </div>
+            </aside>
 
+            <div class="prose">
                 <h2 id="research">Research</h2>
                 <div class="entry">
                     <h3>SuperEEG, Brought Up to Date</h3>
@@ -76,6 +86,7 @@
                     <p class="meta">Early stage</p>
                     <p>Next, I'm looking at combining archetypal analysis with <a href="https://github.com/ContextLab/timecorr">timecorr</a>, which measures how brain regions rise and fall together moment by moment, and how that coordination itself shifts. The plan is to apply both to fMRI from trauma-exposed people, to see whether exposure leaves a shared signature in how the brain coordinates itself, and whether people who go on to struggle, stay resilient or recover look different.</p>
                 </div>
+            </div>
             </div>
 
             <h2>Selected Projects</h2>
@@ -106,7 +117,7 @@
                     <p class="links"><a href="hockey-game/">Play it</a></p>
                 </div>
             </div>
-            <p class="links"><a href="projects.html">All projects</a></p>
+            <p class="links more"><a href="projects.html">All projects</a></p>
         </div>
     </main>
 
