@@ -8,8 +8,8 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="NHL Standings | Ben Oliver">
     <meta property="og:description" content="Live NHL standings recalculated with 3-2-1-0 scoring (three points for a regulation win), by division, conference and wild card.">
-    <meta property="og:url" content="https://benolivr.github.io/nhl-standings.html">
-    <meta property="og:image" content="https://benolivr.github.io/images/og-card.png">
+    <meta property="og:url" content="https://benoliver.dev/nhl-standings.html">
+    <meta property="og:image" content="https://benoliver.dev/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Ben Oliver: machine learning for cognitive neuroscience">
@@ -18,25 +18,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Petrona:ital,wght@0,400;0,600;1,400&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
     <script src="theme.js?v=1"></script>
 	<style>
 		/* Colors come from styles.css tokens or light-dark() pairs, so the table follows the site theme. */
 		.standings-shell { margin-top: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; }
 		.standings-title { margin-bottom: 8px; }
 		.standings-subtitle, .refresh-status { color: var(--muted); margin-bottom: 0; }
-		.refresh-status { font-size: 0.9rem; }
+		.refresh-status { font-size: var(--fs-sm); }
 		.standings-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
 		.refresh-btn, .tab-btn {
 			border: 1px solid var(--heading); background: transparent; color: var(--heading);
-			border-radius: 999px; cursor: pointer; font: 600 0.9rem/1.2 var(--serif); transition: background .2s ease, color .2s ease;
+			border-radius: 999px; cursor: pointer; font: 600 var(--fs-sm)/1.2 var(--serif); transition: background .2s ease, color .2s ease;
 		}
 		.refresh-btn { padding: 5px 12px; }
 		.tab-btn { padding: 8px 14px; }
 		.refresh-btn:hover:not(:disabled), .refresh-btn:focus-visible,
 		.tab-btn:hover, .tab-btn:focus-visible, .tab-btn.active { background: var(--heading); color: var(--paper); }
 		.refresh-btn:disabled { opacity: 0.6; cursor: progress; }
-		.points-legend { margin-bottom: 16px; background: var(--paper); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 4px; font-size: 0.95rem; }
+		.points-legend { margin-bottom: 16px; background: var(--paper); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 4px; font-size: var(--fs-sm); }
 		.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 		.tab-panel { display: none; }
 		.tab-panel.active { display: block; animation: fadeInPanel 0.3s ease; }
@@ -44,7 +44,7 @@
 		.panel-group-title { margin: 18px 0 10px; color: var(--heading); border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 2px; }
 		.table-wrap { overflow-x: auto; margin-bottom: 16px; border: 1px solid var(--rule); border-radius: 6px; background: light-dark(#fff, #1a1513); }
 		table { width: 100%; border-collapse: collapse; min-width: 860px; }
-		th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid light-dark(#ece8dc, #2d2420); white-space: nowrap; font-size: 0.95rem; }
+		th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid light-dark(#ece8dc, #2d2420); white-space: nowrap; font-size: var(--fs-sm); }
 		th { background: light-dark(#6b0f2a, #3a1220); color: #fff; position: sticky; top: 0; z-index: 1; }
 		th.sortable { cursor: pointer; user-select: none; }
 		th.sortable:hover { background: light-dark(#8a0038, #4f1a2c); }
@@ -56,7 +56,7 @@
 		.playoff-spot { background: light-dark(#e6f3e6, #15241a) !important; }
 		.wildcard-spot { background: light-dark(#eaf3ff, #13202f) !important; }
 		.eliminated-spot { background: light-dark(#fff2f2, #28171a) !important; }
-		.status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+		.status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: bold; }
 		.status-pill.division { background: light-dark(#e6f3e6, #1f3a25); color: light-dark(#1d6c1d, #96dca0); }
 		.status-pill.wildcard { background: light-dark(#eaf3ff, #1b2f4a); color: light-dark(#174a9f, #a3c6ff); }
 		.status-pill.out { background: light-dark(#ffe3e3, #3d1c1f); color: light-dark(#922020, #ffa8a8); }

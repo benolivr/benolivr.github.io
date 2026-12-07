@@ -17,6 +17,11 @@
     --display: "Young Serif", "Iowan Old Style", Georgia, serif;
     --serif: "Petrona", Charter, "Bitstream Charter", Cambria, Georgia, serif;
     --mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    /* Five type sizes on a 1.25 ratio from 18px body; the h1 is the one display exception. */
+    --fs-xs: .75rem;      /* 12px: mono labels, metadata, nav */
+    --fs-sm: .9rem;       /* 14.4px: small serif text */
+    --fs-body: 1.125rem;  /* 18px */
+    --fs-md: 1.40625rem;  /* 22.5px: entry titles, lede, name */
     color-scheme: light;
 }
 /* Dark palette: follows the system unless the header toggle (theme.js) has set
@@ -39,7 +44,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font: 18px/1.62 var(--serif);
+    font: var(--fs-body)/1.62 var(--serif);
     color: var(--ink);
     background: var(--paper);
     min-height: 100vh;
@@ -49,7 +54,20 @@ body {
 }
 
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+a { transition: color .15s ease-out, text-decoration-color .15s ease-out; }
 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:active { opacity: .7; }
+
+/* The one filled button on the site: the CV, for anyone hiring. */
+.btn {
+    display: inline-block; padding: 12px 20px; border-radius: 8px;
+    background: var(--heading); color: var(--paper); text-decoration: none;
+    font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--heading) 55%, #000);
+    transition: transform .15s ease-out, box-shadow .15s ease-out, background-color .15s ease-out;
+}
+.btn:hover { color: var(--paper); background: color-mix(in srgb, var(--heading) 88%, var(--ink)); }
+.btn:active { opacity: 1; transform: translateY(2px); box-shadow: 0 0 0 transparent; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 img { max-width: 100%; height: auto; display: block; }
 
@@ -82,10 +100,10 @@ header .container {
     gap: 6px 28px;
     padding: 22px 0 20px;
 }
-#branding { font: 1.5rem/1.1 var(--display); letter-spacing: .005em; }
+#branding { font: var(--fs-md)/1.1 var(--display); letter-spacing: .005em; }
 #branding a { color: #fff; text-decoration: none; }
 header nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
-header nav a { color: var(--band-ink); text-decoration: none; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; }
+header nav a { transition: color .15s ease-out; color: var(--band-ink); text-decoration: none; font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; }
 /* Theme toggle: the last item in the nav, drawn like the links around it. A half-filled
    disc (the lit and shaded halves of a contour map's relief) turns over on each switch. */
 .theme-toggle {
@@ -106,24 +124,24 @@ main { flex: 1; padding: 64px 0 88px; }
 h1 { font: 400 clamp(2.5rem, 5.5vw, 4.25rem)/1.02 var(--display); letter-spacing: -.015em; color: var(--heading); margin-bottom: 22px; }
 h2 {
     display: flex; align-items: center; gap: 14px;
-    font: 600 .78rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    font: 600 var(--fs-xs)/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase;
     color: var(--heading);
     margin: 72px 0 26px;
 }
 /* The rule after a section label runs out to the edge, like a survey sheet's ruled box. */
 h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 h2::before { content: ""; width: 9px; height: 9px; background: var(--accent); flex: none; }
-h3 { font: 400 1.32rem/1.25 var(--display); margin-bottom: 6px; }
+h3 { font: 400 var(--fs-md)/1.25 var(--display); margin-bottom: 6px; }
 h3 a { text-decoration: none; }
 h3 a:hover { text-decoration: underline; }
 p { margin-bottom: 16px; }
-.lede { font-size: 1.28rem; line-height: 1.5; }
+.lede { font-size: var(--fs-md); line-height: 1.5; }
 .meta, .tech, .label, .cv-row .when, dl.skills dt, .figure figcaption, .links {
-    font-family: var(--mono); font-size: .72rem; letter-spacing: .02em; color: var(--muted);
+    font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .02em; color: var(--muted);
 }
 .meta { margin-bottom: 10px; }
-.meta em { font-family: var(--serif); font-size: .95rem; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .76rem; }
+.meta em { font-family: var(--serif); font-size: var(--fs-sm); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .links a { color: var(--link); }
 
 /* ---------- Home ---------- */
@@ -131,13 +149,14 @@ p { margin-bottom: 16px; }
 .intro h1, .intro .lede { grid-column: 1; }
 .intro .lede { margin-bottom: 0; }
 .headshot { grid-column: 2; grid-row: 1 / 3; width: 168px; height: 168px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--rule); }
-.coords { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-bottom: 18px; }
+.coords { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-bottom: 18px; }
 
 /* On wide screens the home page gets a rail: contact links and the press card stay in view. */
 .home { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); column-gap: 64px; align-items: start; }
 .home > .prose { grid-column: 1; }
 .rail { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 32px; padding-top: 8px; }
-.rail .links { flex-direction: column; gap: 10px; margin-bottom: 28px; padding-left: 14px; border-left: 1px solid var(--rule); }
+.rail p:has(.btn) { margin-bottom: 24px; }
+.rail .links { flex-direction: column; gap: 8px; margin-bottom: 32px; padding-left: 14px; border-left: 1px solid var(--rule); }
 
 /* ---------- Research entries, projects, jobs ---------- */
 .entry { margin-bottom: 40px; }
@@ -179,11 +198,11 @@ dl.skills dt { padding-top: 4px; }
 /* A press mention: a card with a vermilion edge. */
 .press { border-left: 3px solid var(--accent); background: var(--card); padding: 16px 20px 18px; margin: 0 0 24px; }
 .press .label { text-transform: uppercase; letter-spacing: .1em; color: var(--heading); margin-bottom: 8px; }
-.press h2 { display: block; font: 400 1.15rem/1.3 var(--display); letter-spacing: 0; text-transform: none; margin: 0 0 6px; }
+.press h2 { display: block; font: 400 var(--fs-body)/1.3 var(--display); letter-spacing: 0; text-transform: none; margin: 0 0 6px; }
 .press h2::before, .press h2::after { content: none; }
 .press h2 a { text-decoration: none; }
 .press h2 a:hover { text-decoration: underline; }
-.press p:last-child { margin-bottom: 0; font-size: .95rem; }
+.press p:last-child { margin-bottom: 0; font-size: var(--fs-sm); }
 
 /* The CV page prints to cv.pdf: some bits show only on screen, some only on paper. */
 .print-only { display: none; }
@@ -193,14 +212,14 @@ dl.skills dt { padding-top: 4px; }
 footer {
     position: relative; overflow: hidden;
     background: var(--band); color: var(--band-ink);
-    font-family: var(--mono); font-size: .72rem; letter-spacing: .03em;
+    font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .03em;
     border-top: 3px solid var(--accent);
 }
 footer::before { opacity: .1; -webkit-mask-position: center 75%; mask-position: center 75%; }
 footer .container { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 26px 0; }
 footer a, footer .links a { color: #fff; }
 footer a:hover { color: #ffd2c7; }
-footer .links { font-size: .72rem; gap: 4px 18px; color: inherit; }
+footer .links { gap: 4px 16px; color: inherit; }
 
 /* ---------- One staggered reveal on load ---------- */
 @media (prefers-reduced-motion: no-preference) {
