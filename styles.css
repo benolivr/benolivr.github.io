@@ -118,6 +118,25 @@ header nav a { transition: color .15s ease-out; color: var(--band-ink); text-dec
 header nav ul { align-items: center; }
 header nav a:hover, header nav a[aria-current="page"] { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
+/* Homepage header: a taller map band. Mount Sentinel in 40 m elevation bands, with the M
+   (traced from aerial imagery, squared, drawn 5x) at its real location. */
+header.map { min-height: 232px; }
+header.map::before {
+    -webkit-mask: url(images/sentinel-bands.svg) 72% 52% / cover no-repeat;
+            mask: url(images/sentinel-bands.svg) 72% 52% / cover no-repeat;
+    opacity: .6;
+}
+header.map::after {
+    content: ""; position: absolute; inset: 0; background: #ffd2c7; pointer-events: none;
+    -webkit-mask: url(images/sentinel-m.svg) 72% 52% / cover no-repeat;
+            mask: url(images/sentinel-m.svg) 72% 52% / cover no-repeat;
+}
+.map-note {
+    position: absolute; right: max(20px, calc((100% - 68rem) / 2)); bottom: 14px; margin: 0;
+    font: var(--fs-xs)/1.4 var(--mono); letter-spacing: .04em; color: var(--band-ink); opacity: .8; text-align: right;
+}
+@media (max-width: 700px) { header.map { min-height: 250px; } .map-note { left: 16px; right: 16px; text-align: left; } }
+
 main { flex: 1; padding: 64px 0 88px; }
 
 /* ---------- Type ---------- */
