@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Petrona:ital,wght@0,400;0,600;1,400&family=Young+Serif&display=swap">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
     <script src="theme.js?v=1"></script>
 </head>
 <body>
@@ -73,6 +73,19 @@
                             <li>Released that pipeline as a reproducible, tested package (<a href="https://github.com/the-brAIn-lab/msaa-paper">msaa-paper</a>) with pinned environments and Make targets that rebuild every figure and source table from the archived data.</li>
                             <li>Ported SuperEEG, my advisor's doctoral project, to GPyTorch and modern Python 3.12 / NumPy 2 (<a href="https://github.com/benolivr/supereeg-gpyt">supereeg-gpyt</a>), so its Gaussian process models build on the GPU, and wrote a converter for files in the old format.</li>
                             <li>Thesis project: combining MS-AA with <a href="https://github.com/ContextLab/timecorr">timecorr</a> to look for time-varying patterns of brain coordination shared across people. Dataset selection in progress.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="cv-row">
+                    <div class="when">Fall 2026</div>
+                    <div>
+                        <h3>Where and when Montana drivers hit deer</h3>
+                        <p class="meta">Graduate project, CSCI 502 Geospatial Data Science | <a href="https://benoliver.dev/deer/">benoliver.dev/deer</a> | <a href="https://github.com/benolivr/deer">code</a></p>
+                        <ul>
+                            <li>Mapped deer carcasses per vehicle mile driven on 160 m lixels of Montana's state highways (2016-2025), from MDT carcass records, traffic counts and monthly adjustment factors, with a kernel that narrows in rugged terrain.</li>
+                            <li>Backtested hotspot methods out of sample (train 2016-2021, test 2022-2025) and checked the results against police-reported animal crashes, traffic-count error and how carefully each maintenance section records pickups.</li>
+                            <li>Found roads with their own seasons using permutation tests with FDR control and k-means on monthly rates, and compared rates inside and outside FWP hunting zones with stratified Mantel-Haenszel ratios and a route bootstrap.</li>
+                            <li>Published it as an interactive MapLibre map served from PMTiles, with a methods page whose every number rebuilds from Make targets.</li>
                         </ul>
                     </div>
                 </div>
@@ -159,10 +172,10 @@
                 <h2>Skills</h2>
                 <dl class="skills">
                     <dt>Languages</dt><dd>Python, JavaScript, Java, HTML and CSS</dd>
-                    <dt>Methods</dt><dd>Archetypal analysis, PCA, Gaussian process regression, ridge regression and encoding models, cross-validated decoding, dynamic correlations (timecorr), numerical ODE solvers</dd>
-                    <dt>Libraries</dt><dd>PyTorch and GPyTorch, NumPy, scikit-learn, nilearn, GeoPandas, Matplotlib</dd>
-                    <dt>Web and data</dt><dd>Django, D3, Leaflet, Observable, QGIS</dd>
-                    <dt>Tools</dt><dd>Git and GitHub, uv, Make, Linux, HPC clusters, CUDA GPUs</dd>
+                    <dt>Geospatial</dt><dd>Network kernel density, spatial autocorrelation and regression, GeoPandas, rasterio, GDAL, QGIS, Leaflet, MapLibre GL and PMTiles</dd>
+                    <dt>Machine learning and statistics</dt><dd>Archetypal analysis, Gaussian processes, encoding and decoding models, dynamic correlations (timecorr), permutation testing, numerical linear algebra</dd>
+                    <dt>Libraries</dt><dd>PyTorch and GPyTorch, scikit-learn, statsmodels, nilearn, NumPy and SciPy, Matplotlib</dd>
+                    <dt>Tools</dt><dd>Git, uv, Make, Linux, Slurm, Apptainer, CUDA, Django, D3, Observable</dd>
                 </dl>
 
                 <h2>Other</h2>
