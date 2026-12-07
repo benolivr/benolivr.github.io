@@ -19,19 +19,19 @@
     --mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     color-scheme: light;
 }
-/* Pages that can't follow the dark palette yet (the standings table) set data-theme="light". */
+/* Dark palette: follows the system unless the header toggle (theme.js) has set
+   data-theme. Screen only, so cv.pdf always prints light. Keep the two lists in step. */
 @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --paper: #16110f;
-        --card: #201916;
-        --ink: #efe5d4;
-        --muted: #b3a591;
-        --rule: #3b302a;
-        --heading: #f2a7b5;
-        --accent: #ff7452;
-        --link: #f6b8c4;
-        --band: #2b0a14;
-        --band-ink: #f2dce1;
+        --paper: #16110f; --card: #201916; --ink: #efe5d4; --muted: #b3a591; --rule: #3b302a;
+        --heading: #f2a7b5; --accent: #ff7452; --link: #f6b8c4; --band: #2b0a14; --band-ink: #f2dce1;
+        color-scheme: dark;
+    }
+}
+@media screen {
+    :root[data-theme="dark"] {
+        --paper: #16110f; --card: #201916; --ink: #efe5d4; --muted: #b3a591; --rule: #3b302a;
+        --heading: #f2a7b5; --accent: #ff7452; --link: #f6b8c4; --band: #2b0a14; --band-ink: #f2dce1;
         color-scheme: dark;
     }
 }
@@ -86,6 +86,18 @@ header .container {
 #branding a { color: #fff; text-decoration: none; }
 header nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
 header nav a { color: var(--band-ink); text-decoration: none; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; }
+/* Theme toggle: the last item in the nav, drawn like the links around it. A half-filled
+   disc (the lit and shaded halves of a contour map's relief) turns over on each switch. */
+.theme-toggle {
+    all: unset; cursor: pointer; display: grid; place-items: center;
+    width: 28px; height: 28px; margin: -6px -6px -6px 0; border-radius: 50%;
+    color: var(--band-ink); opacity: .75; transition: opacity .2s ease;
+}
+.theme-toggle:hover { opacity: 1; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; opacity: 1; }
+.theme-toggle svg { width: 15px; height: 15px; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.theme-toggle[aria-pressed="true"] svg { transform: rotate(180deg); }
+header nav ul { align-items: center; }
 header nav a:hover, header nav a[aria-current="page"] { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 main { flex: 1; padding: 64px 0 88px; }
