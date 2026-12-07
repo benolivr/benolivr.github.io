@@ -42,11 +42,11 @@
                 <p class="coords">Missoula, Montana | 46.87 N, 113.99 W</p>
                 <div class="intro">
                     <h1>Hi, I'm Ben.</h1>
-                    <p class="lede">I'm a Master's student in computer science at the University of Montana, working in <a href="https://the-brain-lab.github.io/brAIn_lab_website/index.html">Dr. Lucy Owen's lab</a> on machine learning for cognitive neuroscience.</p>
+                    <p class="lede">I'm a Master's student in computer science at the University of Montana, and I work in <a href="https://the-brain-lab.github.io/brAIn_lab_website/index.html">Dr. Lucy Owen's lab</a> on machine learning for cognitive neuroscience.</p>
                     <img class="headshot" src="images/headshot.webp" alt="Ben Oliver" width="160" height="160">
                 </div>
-                <p>I finished my BS at UM in December 2025 with a double major in computer science and mathematical sciences, focusing on simulation modeling, machine learning, number theory and linear algebra. Outside the lab, I follow hockey closely, and it's behind most of my side projects.</p>
-                <p>After I finish my MS in December 2027, I'd like to work in industry, ideally exploring applied machine learning techniques in the healthcare industry. I'm happy to relocate if necessary, as I have lived in 4 countries and 9 states. Down the road, I'm interested in exploring a potential PhD.</p>
+                <p>I finished my BS at UM in December 2025 with a double major in computer science and mathematical sciences, where I focused on simulation modeling, machine learning, number theory and linear algebra. Outside the lab I follow hockey pretty closely, which you'll probably notice in most of my side projects.</p>
+                <p>After my MS wraps up in December 2027, I'd like to work in industry, ideally applying machine learning in healthcare. I'm happy to relocate (I've lived in 4 countries and 9 states, so moving isn't new to me). Down the road, a PhD is still on the table.</p>
             </div>
 
             <aside class="rail" aria-label="Contact and news">
@@ -61,7 +61,7 @@
                     <p class="label">In the news | November 2026</p>
                     <h2><a href="https://www.umt.edu/news/2026/11/112326hits.php">UM Student Maps Montana Hot Spots for Vehicle-Deer Collisions</a></h2>
                     <p class="meta">UM News Service</p>
-                    <p>The University of Montana wrote about my <a href="deer/">deer-collision map</a>: where Montana's riskiest roads are, why they follow rivers, and where wildlife crossings seem to be working.</p>
+                    <p>The University of Montana wrote a story about my <a href="deer/">deer-collision map</a>. It covers where Montana's riskiest roads are, why they seem to follow rivers, and where wildlife crossings look like they're working.</p>
                 </div>
             </aside>
 
@@ -70,12 +70,12 @@
                 <div class="entry">
                     <h3>SuperEEG, Brought Up to Date</h3>
                     <p class="meta">Python | GPyTorch | <a href="https://github.com/benolivr/supereeg-gpyt">github.com/benolivr/supereeg-gpyt</a></p>
-                    <p>SuperEEG estimates activity throughout the brain from a small number of implanted electrodes. It learns how activity at different locations correlates across many patients, then uses Gaussian process regression to fill in the places nobody recorded. It was my advisor's doctoral project. I ported it to GPyTorch so model building can run on the GPU, moved it to modern Python (3.12+, NumPy 2), and added a tool that converts files saved in the old format.</p>
+                    <p>SuperEEG estimates activity across the whole brain from a small number of implanted electrodes. It learns how activity at different locations correlates across many patients, then uses Gaussian process regression to fill in the spots nobody recorded. It started as my advisor's doctoral project, and it needed some updating. I ported it to GPyTorch so model building runs on the GPU, moved it to modern Python (3.12+, NumPy 2), and wrote a tool that converts files saved in the old format.</p>
                 </div>
                 <div class="entry">
                     <h3>Multi-Subject Archetypal Analysis of fMRI</h3>
                     <p class="meta">First-author paper, in revision at <em>Network Neuroscience</em> | <a href="https://github.com/the-brAIn-lab/msaa-paper">github.com/the-brAIn-lab/msaa-paper</a></p>
-                    <p>PCA compresses brain data, but its components mix positive and negative weights and are hard to read. Multi-subject archetypal analysis (MS-AA) instead describes each moment as a blend of a few extreme patterns shared across people. I fit it to fMRI from 87 people as they heard a story, heard it word-scrambled, or rested. In held-out participants, 5–10 patterns carried much of the shared signal. The patterns were reproducible, spanned several brain networks and shifted with condition. In simulations, MS-AA recovered the underlying patterns more directly than PCA.</p>
+                    <p>PCA is the usual way to compress brain data, but its components mix positive and negative weights, which makes them pretty hard to interpret. Multi-subject archetypal analysis (MS-AA) instead describes each moment as a blend of a few extreme patterns that are shared across people. I fit it to fMRI from 87 people while they listened to a story, listened to a word-scrambled version of it, or rested. In held-out participants, 5-10 patterns carried much of the shared signal. The patterns were reproducible, spanned several brain networks, and shifted with condition. In simulations, MS-AA also recovered the underlying patterns more directly than PCA did.</p>
                     <figure class="figure">
                         <a href="images/msaa-orientations.webp"><img src="images/msaa-orientations.webp" alt="Diagram: fMRI data are reduced to 700 brain nodes, then decomposed two ways. Temporal MS-AA finds shared spatial archetypes with time courses; spatial MS-AA finds shared temporal motifs with brain maps." width="1600" height="481" loading="lazy"></a>
                         <figcaption>The two ways MS-AA can be pointed at fMRI: shared brain maps that switch on over time, or shared time courses that play out across the brain. From the paper.</figcaption>
@@ -84,7 +84,7 @@
                 <div class="entry">
                     <h3>Brain Dynamics After Trauma</h3>
                     <p class="meta">Early stage</p>
-                    <p>Next, I'm looking at combining archetypal analysis with <a href="https://github.com/ContextLab/timecorr">timecorr</a>, which measures how brain regions rise and fall together moment by moment, and how that coordination itself shifts. The plan is to apply both to fMRI from trauma-exposed people, to see whether exposure leaves a shared signature in how the brain coordinates itself, and whether people who go on to struggle, stay resilient or recover look different.</p>
+                    <p>Next, I want to combine archetypal analysis with <a href="https://github.com/ContextLab/timecorr">timecorr</a>, which measures how brain regions rise and fall together moment to moment (and how that coordination itself shifts over time). The plan is to apply both to fMRI from trauma-exposed people. I'd like to know whether exposure leaves a shared signature in how the brain coordinates itself, and whether people who go on to struggle, stay resilient or recover look any different. It's early, so there are no results to show yet.</p>
                 </div>
             </div>
             </div>
@@ -95,7 +95,7 @@
                 <div>
                     <h3><a href="deer/">Where and When Montana Drivers Hit Deer</a></h3>
                     <p class="tech">Python | GeoPandas | MapLibre GL | PMTiles</p>
-                    <p>An interactive map of about 51,000 deer picked up along Montana's state highways (2016–2025): where they're found, which months are worst, and which roads are riskiest for each mile you drive. Search a town or highway to look up your own drive.</p>
+                    <p>An interactive map of about 51,000 deer picked up along Montana's state highways from 2016-2025. It shows where they're found, which months are worst, and which roads are riskiest for each mile you drive. You can search a town or highway to look up your own drive.</p>
                     <p class="links"><a href="deer/">Open the map</a> <a href="https://github.com/benolivr/deer">Code on GitHub</a></p>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                 <div>
                     <h3><a href="https://benolivr.github.io/kay_project/kay_decoding.html">Decoding and Identifying Natural Images from fMRI</a></h3>
                     <p class="tech">Python | scikit-learn | NumPy</p>
-                    <p>Two ways to read images out of visual cortex. Ridge regression straight to pixels recovers little more than where a scene is bright; a Gabor encoding model picks the right image out of 120 in 78% of cases, close to the original paper.</p>
+                    <p>Two ways to read images back out of visual cortex. Ridge regression straight to pixels recovers little more than where a scene is bright. A Gabor encoding model does a lot better: it picks the right image out of 120 in 78% of cases, close to what the original paper got.</p>
                     <p class="links"><a href="https://benolivr.github.io/kay_project/kay_decoding.html">Read the notebook</a> <a href="https://github.com/benolivr/kay_project">Code on GitHub</a></p>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                 <div>
                     <h3><a href="hockey-game/">Hockey Career Simulator</a></h3>
                     <p class="tech">JavaScript | no framework | runs entirely in the browser</p>
-                    <p>Create a player at 16 and play out a whole career: junior hockey, the draft, game-by-game NHL seasons, contracts, injuries, international tournaments and, if it goes well, the Hall of Fame.</p>
+                    <p>Create a player at 16 and play out an entire career: junior hockey, the draft, game-by-game NHL seasons, contracts, injuries, international tournaments and (if it goes well) the Hall of Fame.</p>
                     <p class="links"><a href="hockey-game/">Play it</a></p>
                 </div>
             </div>
