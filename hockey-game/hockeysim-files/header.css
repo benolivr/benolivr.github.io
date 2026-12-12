@@ -1,80 +1,55 @@
 /* =========================================
-   header.css | PAGE BASE AND HEADER
+   header.css | PAGE BASE AND THE MENU (there is no header)
    ========================================= */
 
 :root {
-    --bg-color: #080a0f;
-    --text-primary: #ffffff;
-    --neon-blue: #00f2ff;
-    --neon-blue-glow: rgba(0, 242, 255, 0.4);
-    --header-h: 64px;
-    color-scheme: dark;   /* native scrollbars and controls */
+    --header-h: 0px;   /* no header any more; kept so the sticky offsets that use it still read */
+    --accent: var(--club-accent);   /* your club's accent once you have one, blue line before */
+    --good: light-dark(#137A3E, #5BD48A);
+    --neon-blue: var(--accent);
+    --neon-blue-glow: color-mix(in srgb, var(--accent) 40%, transparent);
 }
+html { font-size: var(--t-body); }   /* Big Shoulders runs small next to Inter: every rem grows a little */
 
 body {
     margin: 0;
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-primary);
+    font-family: var(--f-ui);
+    background: var(--ice-surface);
+    background-attachment: fixed;
+    color: var(--ink);
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
-/* Fixed layer only for the gradient */
-body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0;
-    width: 100vw; height: 100vh;
-    background-image: radial-gradient(circle at top, #111827 0%, var(--bg-color) 70%);
-    z-index: -1;
-    pointer-events: none;
-}
 
 /* Accessibility: skip to content and visible focus */
 .skip-link {
     position: absolute; left: -9999px; top: 0; z-index: 3000;
-    background: var(--neon-blue); color: #041418;
-    padding: 12px 20px; font-weight: 800; border-radius: 0 0 10px 0;
+    background: var(--neon-blue); color: var(--paper);
+    padding: 12px 20px; font-weight: 800; border-radius: 0 0 var(--r-1) 0;
     text-decoration: none;
 }
 .skip-link:focus { left: 0; }
-.global-header :focus-visible { outline: 2px solid var(--neon-blue); outline-offset: 3px; border-radius: 6px; }
+#navActions :focus-visible, .page-menu:focus-visible { outline: 2px solid var(--club-ink); outline-offset: 3px; border-radius: var(--r-1); }
 
-.global-header {
-    background-color: rgba(10, 14, 23, 0.98);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    height: var(--header-h);
-    display: flex; align-items: center;
-    position: sticky; top: 0; z-index: 1000;
-}
-
-.navbar-main {
-    width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
-.brand {
-    font-size: 1.6rem; font-weight: 900; color: #fff; letter-spacing: -1px;
-    text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
-}
-.brand span { color: var(--neon-blue); }
-
-/* Header buttons: achievements, game speed, low motion */
-.nav-actions { display:flex; gap:8px; align-items:center; flex-shrink:0; }
-/* The low-motion switch */
+/* The menu chip, top right on every screen but the phone's career screen (its scorebug has one). */
+.page-menu { position:fixed; top:calc(var(--s2) + env(safe-area-inset-top)); right:var(--s2); z-index:1000;
+             display:grid; place-items:center; width:40px; height:40px; padding:0;
+             background:var(--club); color:var(--club-ink); border:0; border-radius:var(--r-1); box-shadow:var(--e2);
+             font:800 var(--t-h2)/1 var(--f-display); cursor:pointer; }
+/* The menu's buttons: achievements, game speed, theme, low motion */
 .motion-toggle {
     flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px;
-    background: transparent; color: #cfd6e0; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px;
-    padding: 7px 12px; font-family: inherit; font-size: .72rem; font-weight: 800; cursor: pointer;
+    background: transparent; color: inherit; border: 1px solid color-mix(in srgb, var(--club-ink) 35%, transparent); border-radius: var(--r-1);
+    padding: 7px 12px; font-family: inherit; font-size: var(--t-small); font-weight: 800; cursor: pointer;
 }
-.motion-toggle[aria-pressed="true"] { border-color: var(--neon-blue); color: var(--neon-blue); }
+.motion-toggle[aria-pressed="true"] { border-color: var(--club-ink); background: color-mix(in srgb, var(--club-ink) 16%, transparent); }
 
-@media (max-width: 560px) {
-    :root { --header-h: 54px; }
-    .navbar-main { padding: 0 .75rem; }
-    .brand { font-size: clamp(.85rem, 4.2vw, 1.3rem); letter-spacing: -.5px; }
-    .nav-actions { gap: 6px; }
-    .motion-toggle { padding: 6px 9px; font-size: .64rem; }
-    #achBtn span, #paceBtn span { display: none; }
-}
+/* The menu: a card under the ⋯ that opened it. */
+#navActions:popover-open { display:flex; position:fixed; inset:calc(var(--s2) + 48px + env(safe-area-inset-top)) var(--s2) auto auto; margin:0;
+                           flex-direction:column; align-items:stretch; gap:var(--s2); padding:var(--s3);
+                           background:var(--club); color:var(--club-ink); border:0; border-radius:var(--r-1); box-shadow:var(--e3); }
+#navActions:popover-open .motion-toggle { padding:10px 14px; font-size:var(--t-small); }
+#navActions:popover-open .motion-toggle span { display:inline; }
+.sb-menu { display:none; }

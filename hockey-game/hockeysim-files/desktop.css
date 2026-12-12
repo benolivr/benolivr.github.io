@@ -7,7 +7,7 @@
    Loaded only at 1000px and wider (see the <link media>).
    ========================================================= */
 
-.sim-page { max-width:1500px; }
+.sim-page { max-width:1500px; padding-right:58px; }   /* the ⋯ menu chip has this gutter to itself (there is no header) */
 .sim-shell { height:calc(100dvh - var(--header-h) - 40px); min-height:620px; }
 
 /* =========================================================
@@ -16,39 +16,29 @@
    the rink in the middle, nationality as a flag grid and the favourite
    team as a crest grid on the right.
    ========================================================= */
-.setup-create { width:100%; max-width:1260px; margin:0 auto; padding:6px 4px; }
-.creator { flex:1; min-height:0; display:grid; gap:14px;
-           grid-template-columns:300px minmax(0,1fr) minmax(0,1.15fr);
-           grid-template-rows:auto minmax(0,1fr) minmax(0,.95fr);
-           grid-template-areas:"preview identity nation" "preview position nation" "start position fav"; }
-.cr-preview { grid-area:preview; justify-content:center; padding:18px 14px; border-radius:var(--r);
-              background:radial-gradient(ellipse at 50% 20%, hsl(240 12% 15%), hsl(240 10% 9%) 75%);
-              border:1px solid var(--line); }
-.cr-preview .jersey-box { width:100%; }
-.cr-preview .jersey-svg { max-width:230px; }
-.cr-identity { grid-area:identity; }
-.cr-position { grid-area:position; align-items:center; }
-.cr-position .c-label { align-self:flex-start; }
-.cr-position .rink { flex:1; min-height:0; height:100%; width:auto; max-width:100%; aspect-ratio:17/40; }
-.cr-nation { grid-area:nation; }
-.cr-fav { grid-area:fav; }
-.cr-start { grid-area:start; display:flex; flex-direction:column; justify-content:center; gap:8px; }
-.cr-start .start-row { flex-direction:column; align-items:stretch; }
-.cr-start .btn-primary { padding:15px; font-size:1rem; }
-.cr-start .daily-note, .cr-start .start-note { margin:0; font-size:.72rem; }
+.setup-create { width:100%; max-width:1280px; margin:0 auto; padding:var(--s2) var(--s2) var(--s3); }
+.creator { flex:1; min-height:0; display:grid; column-gap:var(--s6); row-gap:var(--s4);
+           grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+           grid-template-rows:auto minmax(0,1fr) auto auto auto;
+           grid-template-areas:"mast board" "stall board" "stall tags" "stall program" "stall start"; }
+.cr-hook { font-size:var(--t-hero); }
+.cr-stall .jersey-svg { max-width:440px; }
+.cr-start .start-row { justify-content:flex-end; }
+.cr-start .btn-primary { flex:1; padding:var(--s4) var(--s5); }
+.cr-start .btn-daily { padding:var(--s4) var(--s5); }
+.cr-start .daily-note, .cr-start .start-note { margin:var(--s2) 0 0; text-align:left; max-width:none; color:var(--on-night-2); }
 
-/* Pickers are simply open here: no rows, no sheet chrome. */
-.pick-row, .sheet-head { display:none; }
-.sheet { flex:1; }
-.nation-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); align-content:start; gap:3px; }
-.cr-fav .field-hint { margin-top:-4px; }
-.fav-grid { flex:1; min-height:0; overflow-y:auto; align-content:start; padding-right:3px;
-            grid-template-columns:repeat(auto-fill, minmax(62px, 1fr)); gap:4px; }
-.fav-opt { flex-direction:column; gap:3px; padding:7px 2px 5px; text-align:center; }
-.fav-opt .crest-slot { width:34px; height:34px; }
-.fav-opt span:not(.crest-slot):not(.ini) { display:none; }
-.fav-grid::-webkit-scrollbar { width:6px; }
-.fav-grid::-webkit-scrollbar-thumb { background:hsl(240 5% 26%); border-radius:6px; }
+/* The pickers open as a dialog over the room. */
+.sheet { position:fixed; left:50%; top:50%; z-index:1200; width:min(760px, 92vw); height:min(640px, 86vh);
+         display:flex; flex-direction:column; gap:var(--s3); padding:var(--s5);
+         background:var(--paper); color:var(--ink); border:1px solid var(--rule); border-radius:var(--r-1); box-shadow:var(--e3);
+         translate:-50% -46%; opacity:0; visibility:hidden; transition:translate .2s ease-out, opacity .2s ease-out, visibility 0s linear .2s; }
+.sheet.open { translate:-50% -50%; opacity:1; visibility:visible; transition:translate .2s ease-out, opacity .2s ease-out; }
+.sheet-open .sheet-scrim { display:block; position:fixed; inset:0; z-index:1100; background:rgb(0 0 0 / .6); }
+.sheet .nation-list { flex:1; min-height:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); align-content:start; gap:3px; }
+.fav-grid { flex:1; min-height:0; overflow-y:auto; align-content:start; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:4px; }
+.fav-opt { padding:var(--s2); }
+.fav-opt b { width:38px; flex-shrink:0; color:var(--fg-mute); }
 
 /* =========================================================
    SUMMARY · a career report
@@ -63,31 +53,28 @@
 /* The rail scrolls; its cards keep their height (a shrunk hero card clipped its own content). */
 .sum-rail > * { flex-shrink:0; }
 .sum-rail::-webkit-scrollbar { width:4px; }
-.sum-rail::-webkit-scrollbar-thumb { background:hsl(240 5% 25%); border-radius:4px; }
-.sum-rail .sum-hero { flex-wrap:wrap; gap:12px; padding:14px; }
-.sum-rail .hero-badge { width:76px; height:76px; border-radius:18px; }
-.sum-rail .hero-badge .ovr-value { font-size:2.3rem; }
-.sum-rail .hero-id { flex:1; }
-.sum-rail .sp-name { font-size:1.7rem; white-space:normal; }
-.sum-rail .sp-chips { flex-basis:100%; }
+.sum-rail::-webkit-scrollbar-thumb { background:var(--rule); border-radius:var(--r-0); }
+/* The hero across the page: who it was on the left, the verdict on the right. */
+.sum-hero { grid-column:1 / -1; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); column-gap:var(--s6); align-items:start; padding:var(--s5); }
+.sum-hero .hero-badge { width:84px; height:84px; }
+.sum-hero .sv-body { padding-left:var(--s6); border-left:1px solid var(--rule); }
+.sum-verdict:is(.t2, .t3) .sv-body { border-left-color:var(--night-2); }
 /* The bands become tiles: a row of four, or rows of three. */
 .sum-rail .sum-bands { gap:8px; }
 .sum-rail .stat-band { grid-auto-flow:row; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--line); }
 .sum-rail .stat-band:has(> :nth-child(5)) { grid-template-columns:repeat(3, minmax(0,1fr)); }
-.sum-rail .stat-big, .sum-rail .stat-sub { border:0; background:var(--surface); padding:9px 3px; }
-.sum-rail .stat-band.sub > div { background:hsl(240 10% 8%); }
-.sum-rail .stat-big b { font-size:1.45rem; }
-.sum-rail .stat-sub b { font-size:.92rem; }
-.sum-rail .stat-big span, .sum-rail .stat-sub span { letter-spacing:.04em; }
+.sum-rail .stat-big { border:0; background:var(--surface); padding:9px 3px; }
+.sum-rail .stat-big b { font-size:var(--t-h2); }
+.sum-rail .stat-big span { letter-spacing:.04em; }
 .sum-actions { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .sum-actions .act-btn { justify-content:center; padding:11px 10px; }
-.sum-actions .act-primary { grid-column:1 / -1; padding:14px; font-size:.86rem; }
+.sum-actions .act-primary { grid-column:1 / -1; padding:14px; font-size:var(--t-small); }
 
 /* The tabs head the right-hand column, above the one section showing; the rail spans both rows. */
 .sum-rail { grid-column:1; grid-row:span 2; }
 /* The rail's extra height goes to the section's row (1fr), not the tabs' (or a short section drops below a gap). */
-.sum-shell { grid-template-rows:auto 1fr; }
-.sum-shell:has(> .replay-banner) { grid-template-rows:auto auto 1fr; }
+.sum-shell { grid-template-rows:auto auto 1fr; }
+.sum-shell:has(> .replay-banner) { grid-template-rows:auto auto auto 1fr; }
 .sum-tabs, .sum-main { grid-column:2; }
 .sum-tabs { position:sticky; top:0; z-index:5; }
 .sum-main { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
@@ -103,7 +90,7 @@
       grid-template-areas:"player stage tabs" "player stage panel"; }
 @media (min-width: 1400px) {
     .cv { grid-template-columns:300px minmax(0,1fr) 380px; }
-    .cv .cv-stage .recap-stats b { font-size:2rem; }
+    .cv .cv-stage .recap-stats b { font-size:var(--t-h1); }
 }
 
 /* ---------- The player ---------- */
@@ -111,28 +98,28 @@
              border:1px solid var(--line); }
 .cv-player .panel-inner { flex:1; min-height:0; gap:12px; }
 .cv-player .panel-crest { top:18px; right:-28%; transform:none; width:88%; }
-.cv-player .panel-veil { background:linear-gradient(180deg, hsl(240 10% 10% / .55), hsl(240 10% 10% / .97) 42%); }
+.cv-player .panel-veil { background:linear-gradient(180deg, color-mix(in srgb, var(--ice-2) 55%, transparent), color-mix(in srgb, var(--ice-2) 97%, transparent) 42%); }
 .cv-player .panel-top { flex-direction:column; align-items:flex-start; gap:12px; }
-.cv-player .ovr-badge { width:84px; height:84px; border-radius:20px; }
-.cv-player .ovr-value { font-size:2.5rem; }
-.cv-player .panel-name { font-size:1.4rem; }
-.cv-player .club-name { font-size:1.02rem; }
+.cv-player .ovr-badge { width:84px; height:84px; border-radius:var(--r); }
+.cv-player .ovr-value { font-size:var(--t-h1); }
+.cv-player .panel-name { font-size:var(--t-h2); }
+.cv-player .club-name { font-size:var(--t-body); }
 .cv-player .crest-slot.sm { width:34px; height:34px; }
 .cv-player .totals-bar { padding-top:10px; }
-.cv-player .tot-v { font-size:1.05rem; }
+.cv-player .tot-v { font-size:var(--t-body); }
 /* The rail's small print, a step up from the phone's. */
 .cv-player .totals-cap, .cv-player .box-label, .cv-player .tot-k, .cv-player .value-key,
-.cv-player .chip { font-size:.76rem; }
+.cv-player .chip { font-size:var(--t-small); }
 .cv-player .panel-chart { padding-top:4px; }
 .cv-player .shelf-box { flex:1; min-height:70px; display:flex; flex-direction:column;
-                        background:rgba(0,0,0,.2); border:1px solid rgba(255,255,255,.05); }
+                        background:rgba(0,0,0,.2); border:1px solid color-mix(in srgb, var(--ink) 5%, transparent); }
 .cv-player .trophy-shelf { flex:1; min-height:0; max-height:none; align-content:flex-start; }
 /* Nothing won yet: a one-line box, not a tall empty one. */
 .cv-player .shelf-box:has(.shelf-empty) { flex:0 0 auto; min-height:0; }
 
 /* ---------- The stage ---------- */
 .cv-stage { grid-area:stage; min-height:0; display:flex; overflow:hidden;
-            background:radial-gradient(ellipse at 50% -10%, hsl(240 12% 13%), hsl(240 10% 7%) 70%);
+            background:radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--ink) 9%, var(--paper)), var(--paper) 70%);
             border:1px solid var(--line); border-radius:var(--r); }
 .cv-stage .dock { flex:1; min-height:0; overflow-y:auto; background:transparent; border-radius:0;
                   padding:28px clamp(20px, 3vw, 44px); gap:16px; }
@@ -143,55 +130,55 @@
 .cv-stage .dock .recap-next, .cv-stage .dock .po-continue { width:auto; min-width:200px; }
 
 .cv-stage .dock-head { gap:6px; }
-.cv-stage .dock-kicker { font-size:.8rem; }
-.cv-stage .dock-title { font-size:2rem; letter-spacing:-.03em; }
-.cv-stage .dock-sub { font-size:1rem; line-height:1.5; }
-.cv-stage .dock-flash { font-size:1.2rem; max-width:620px; line-height:1.4; }
-.cv-stage .dock-status { font-size:.9rem; }
+.cv-stage .dock-kicker { font-size:var(--t-small); }
+.cv-stage .dock-title { font-size:var(--t-h1); letter-spacing:-.03em; }
+.cv-stage .dock-sub { font-size:var(--t-body); line-height:1.5; }
+.cv-stage .dock-flash { font-size:var(--t-body); max-width:620px; line-height:1.4; }
+.cv-stage .dock-status { font-size:var(--t-body); }
 
 .cv-stage .dock-options { flex:0 0 auto; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:12px; }
-.cv-stage .opt { min-height:176px; padding:16px 12px 14px; gap:9px; border-radius:16px; }
-.cv-stage .opt-name { font-size:1.1rem; }
-.cv-stage .opt-kicker, .cv-stage .opt-league, .cv-stage .opt-scout { font-size:.78rem; }
-.cv-stage .opt-effect { font-size:.8rem; padding:7px 9px; }
+.cv-stage .opt { min-height:176px; padding:16px 12px 14px; gap:9px; border-radius:var(--r); }
+.cv-stage .opt-name { font-size:var(--t-body); }
+.cv-stage .opt-kicker, .cv-stage .opt-league, .cv-stage .opt-scout { font-size:var(--t-small); }
+.cv-stage .opt-effect { font-size:var(--t-small); padding:7px 9px; }
 .cv-stage .opt .crest-slot.lg { width:76px; height:76px; }
 .cv-stage .dock-options.goals { grid-template-columns:repeat(3, minmax(0,1fr)); }   /* one row: safe, stretch, moonshot */
 .cv-stage .opt-goal { min-height:150px; justify-content:center; }
-.cv-stage .opt-goal .opt-name { font-size:1.15rem; }
+.cv-stage .opt-goal .opt-name { font-size:var(--t-body); }
 
 .cv-stage .outlook { padding:16px; }
-.cv-stage .recap-stats b { font-size:clamp(1.15rem, 1.9vw, 1.7rem); }   /* five numbers fit a narrow stage */
-.cv-stage .recap-stats span, .cv-stage .recap-part { font-size:.76rem; }
-.cv-stage .recap-ovr .ovr-badge { width:78px; height:78px; border-radius:18px; }
-.cv-stage .recap-ovr .ovr-value { font-size:2.2rem; }
+.cv-stage .recap-stats b { font-size:var(--t-h2); }
+.cv-stage .recap-stats span, .cv-stage .recap-part { font-size:var(--t-small); }
+.cv-stage .recap-ovr .ovr-badge { width:78px; height:78px; border-radius:var(--r); }
+.cv-stage .recap-ovr .ovr-value { font-size:var(--t-h1); }
 
 .cv-stage .wheel-wrap { gap:16px; }
 .cv-stage .wheel-stage { width:min(280px, 42vh); height:min(280px, 42vh); }
 .cv-stage .wheel { border-width:5px; }
 .cv-stage .wheel-pin { top:-12px; border-left-width:12px; border-right-width:12px; border-top-width:20px; }
-.cv-stage .wheel-legend .lg { font-size:.9rem; padding:4px 14px; }
-.cv-stage .wheel-msg { font-size:1.3rem; }
+.cv-stage .wheel-legend .lg { font-size:var(--t-body); padding:4px 14px; }
+.cv-stage .wheel-msg { font-size:var(--t-h2); }
 .cv-stage .net-stage { min-height:230px; }
 .cv-stage .net-svg { max-height:280px; }
-.cv-stage .shot-btn { padding:16px 10px; font-size:.95rem; }
-.cv-stage .po-row { font-size:.82rem; padding:9px 12px; }
+.cv-stage .shot-btn { padding:16px 10px; font-size:var(--t-body); }
+.cv-stage .po-row { font-size:var(--t-small); padding:9px 12px; }
 .cv-stage .po-bgrid { max-height:none; grid-auto-columns:minmax(130px,1fr); }
 
 /* ---------- The right column: tabs over one panel ---------- */
 .cv-tabs { grid-area:tabs; display:flex; gap:4px; padding:4px;
-           background:hsl(240 10% 5.5%); border:1px solid var(--line); border-radius:12px; }
+           background:var(--ice); border:1px solid var(--line); border-radius:var(--r); }
 .tab-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:8px 6px;
-           background:transparent; border:0; border-radius:9px; color:var(--fg-mute);
-           font-size:.76rem; font-weight:800; transition:background .2s, color .2s; }
+           background:transparent; border:0; border-radius:var(--r-1); color:var(--fg-mute);
+           font-size:var(--t-small); font-weight:800; transition:background .2s, color .2s; }
 .tab-btn:hover { color:var(--fg); }
 .tab-btn svg { width:15px; height:15px; flex-shrink:0; }
 .tab-btn[data-tab="play"], .lbl-phone { display:none; }
 /* The stage is always on screen, so "Play" means the history column. */
 .tab-btn[aria-selected="true"], .cv[data-tab="play"] .tab-btn[data-tab="history"] {
-    background:var(--surface); color:var(--fg); box-shadow:0 1px 0 rgba(255,255,255,.05) inset; }
+    background:var(--surface); color:var(--fg); box-shadow:0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent) inset; }
 
 .cv-panel { grid-area:panel; display:none; flex-direction:column; min-height:0; overflow:hidden;
-            background:hsl(240 10% 5.5%); border:1px solid var(--line); border-radius:var(--r); padding:10px 9px; }
+            background:var(--ice); border:1px solid var(--line); border-radius:var(--r); padding:10px 9px; }
 .cv[data-tab="play"] #panel-history, .cv[data-tab="history"] #panel-history,
 .cv[data-tab="league"] #panel-league, .cv[data-tab="nation"] #panel-nation { display:flex; }
 #panel-league .lg-table, #panel-nation .nt-runs { flex:1; min-height:0; overflow-y:auto; padding-right:2px; }
@@ -199,7 +186,7 @@
 #panel-nation .nts-medals { grid-column:1 / -1; justify-content:flex-start; }
 .lg-table::-webkit-scrollbar, .nt-runs::-webkit-scrollbar, .cv-stage .dock::-webkit-scrollbar { width:6px; }
 .lg-table::-webkit-scrollbar-thumb, .nt-runs::-webkit-scrollbar-thumb,
-.cv-stage .dock::-webkit-scrollbar-thumb { background:hsl(240 5% 25%); border-radius:6px; }
+.cv-stage .dock::-webkit-scrollbar-thumb { background:var(--rule); border-radius:var(--r-1); }
 
 /* History: a timeline of every age, the seasons to come faded out. */
 .history-head, .history-row-inner { grid-template-columns:30px minmax(0,1fr) 32px repeat(var(--stats,3), 34px); }
@@ -213,4 +200,54 @@
 .cv-stage .quick-timer { height:8px; }
 
 .cv-stage .opt-badge { min-height:190px; justify-content:center; }
-.cv-stage .dock-options.badges { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.cv-stage .dock-options.badges { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }   /* one column a card: a milestone may offer one or two */
+
+/* ---------- 2i: the desktop scorebug ----------
+   The top of the player column is the scorebug, as on the phone: OVR, name and club on a band
+   in the club's colours with the sock stripe under it, and the settings menu behind its ⋯. The
+   floating ⋯ chip (and its gutter) stand down on this screen. The jersey hides in the band:
+   in club colours on the club's fill it would vanish. */
+body:has(#view-career.is-active) .page-menu { display:none; }
+.sim-page:has(#view-career.is-active) { padding-right:14px; }
+#view-career .cv-player { padding-top:0; box-shadow:none; }
+.cv-player :is(.panel-crest, .panel-veil, .panel-jersey) { display:none; }
+.cv-player :is(.panel-top, .club-block) { margin-inline:-14px; padding-inline:14px; background:var(--club); color:var(--club-ink); }
+.cv-player .panel-top { padding-top:14px; }   /* the ⋯ sits beside the OVR block, clear of the text */
+.cv-player .club-block { margin-top:-12px; padding-top:10px; padding-bottom:14px; border-top:0; box-shadow:inset 0 -4px 0 var(--club-2); }
+.cv-player :is(.panel-top, .club-block) :is(.panel-first, .panel-name, .panel-age, .panel-scout, .panel-scout::before,
+    .club-name, .league-name, .league-country) { color:var(--club-ink); }   /* full ink: AA on any club (sim-check) */
+.cv-player .panel-chips .chip { background:none; color:var(--club-ink);   /* outlined: the text sits on the fill itself */
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--club-ink) 50%, transparent); }
+.cv-player .sb-menu { display:grid; place-items:center; position:absolute; top:14px; right:14px; z-index:2; width:40px; height:40px;
+    background:none; color:var(--club-ink); border:1px solid color-mix(in srgb, var(--club-ink) 35%, transparent);
+    border-radius:var(--r-1); font:800 var(--t-h2)/1 var(--f-display); cursor:pointer; }
+.cv-player .sb-menu:hover { background:color-mix(in srgb, var(--club-ink) 12%, transparent); }
+/* The menu opens under the scorebug's ⋯ (anchor positioning); without it, at the top right as elsewhere. */
+@supports (position-anchor: --a) {
+    #view-career .cv-player .sb-menu { anchor-name:--sb-menu; }
+    body:has(#view-career.is-active) #navActions:popover-open { position-anchor:--sb-menu; inset:auto; top:anchor(bottom); left:anchor(left); margin:var(--s2) 0 0; }
+}
+
+/* ---------- 2c: many club offers make a table ----------
+   Four or more club cards: one ruled row a club, its columns lined up with the others (subgrid):
+   crest · kicker, name and league · the scout's read · pay and the role. The club's colour edges
+   the row, as it edges the card. */
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) {
+    grid-template-columns:calc(44px + var(--s3)) minmax(0,1.3fr) minmax(0,1fr) max-content; gap:0; align-content:start; }   /* the rows' padding comes out of the edge columns */
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) > .opt.club-tinted {
+    grid-column:1 / -1; display:grid; grid-template-columns:subgrid; column-gap:var(--s3); row-gap:2px; align-items:center;
+    grid-template-areas:"crest kicker scout pay" "crest name scout2 note" "crest league . note";
+    min-height:0; padding:var(--s2) var(--s3); text-align:left; border:0; border-bottom:1px solid var(--rule); border-radius:0;
+    box-shadow:inset 3px 0 0 var(--c1); }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) > .opt.club-tinted:first-child { border-top:1px solid var(--rule); }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) > .opt.club-tinted:hover {
+    transform:none; box-shadow:inset 3px 0 0 var(--c1), inset 0 0 0 999px color-mix(in srgb, var(--c1) 8%, transparent); }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .club-tint { display:none; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .crest-slot { grid-area:crest; width:44px; height:44px; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-kicker { grid-area:kicker; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-name { grid-area:name; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-league { grid-area:league; justify-content:flex-start; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-scout { grid-area:scout; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-scout + .opt-scout { grid-area:scout2; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-pay { grid-area:pay; text-align:right; }
+.cv-stage .dock-options:has(> .opt.club-tinted:nth-of-type(4)) .opt-effect { grid-area:note; justify-self:end; justify-content:flex-end; text-align:right; background:none; padding:0; }

@@ -24,47 +24,45 @@
    Career of the day are pinned under your thumb.
    ========================================================= */
 .sim-page:has(#view-player.is-active) { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
-.setup-create { padding:2px 0 8px; gap:0; }
-.creator { display:flex; flex-direction:column; gap:10px; }
-/* No entrance animation here: an animated section becomes its own stacking
-   context and containing block, trapping its fixed sheet under the scrim. */
-.creator .stagger { animation:none; }
-.cr-preview { padding:4px 0 2px; }
-.cr-preview .jersey-box { padding:2px 0 4px; }
-.cr-preview .jersey-svg { max-width:170px; }
-.cr-sec { padding:13px; gap:10px; }
-.cr-position .rink { width:230px; max-width:100%; align-self:center; aspect-ratio:17/40; }
-.rink-pos { width:58px; height:46px; }
-.inp { font-size:16px; padding:12px 13px 12px 30px; }   /* iOS zooms in on anything smaller */
-#numberInput { font-size:16px; }
-.seg-btn { padding:11px 4px; font-size:.85rem; }
+.setup-create { padding:var(--s3) var(--s1) var(--s3); gap:0; }
+.creator { display:flex; flex-direction:column; gap:var(--s5); }
+.cr-stall { padding-inline:var(--s3); }
+.tape-main { width:100%; }
+.board-note { font-size:var(--t-body); }
+.cr-stall .jersey-svg { max-width:230px; }
+.tape-last .inp { min-width:5ch; }
+.cr-board { padding:var(--s3) var(--s3) var(--s4); border-width:6px; }
+.cr-board .rink-pos { width:46px; height:46px; }
+.cr-board .rink-pos span { display:none; }   /* the letters are enough on a phone; the bio names the position */
+.board-hand { margin-top:var(--s1); }
+.tag-row { flex-direction:column; align-items:stretch; gap:var(--s1); }
+.cr-tags .pick-row { font-size:var(--t-body); padding-block:var(--s3); }
 
 .cr-start { position:fixed; left:0; right:0; bottom:0; z-index:950;
             padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-            background:hsl(240 10% 6% / .97); border-top:1px solid var(--line);
-            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+            background:color-mix(in srgb, var(--night) 94%, transparent); border-top:1px solid rgb(255 255 255 / .1); }
 .cr-start .start-row { flex-wrap:nowrap; gap:8px; }
 .cr-start .btn-daily { flex:0 0 auto; padding:13px 14px; }
-.cr-start .btn-primary { flex:1; padding:14px 10px; font-size:.95rem; }
+.cr-start .btn-primary { flex:1; padding:14px 10px; font-size:var(--t-body); }
 .cr-start .daily-note, .cr-start .start-note { position:absolute; left:10px; right:10px; bottom:100%; margin:0 0 8px;
-                        padding:9px 12px; border-radius:12px; background:hsl(240 10% 10%);
+                        padding:9px 12px; border-radius:var(--r); background:var(--ice-2);
                         border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 
 /* The sheets: pinned to the bottom, most of the screen tall. */
 .sheet { position:fixed; left:0; right:0; bottom:0; z-index:1200; max-height:84dvh; height:84dvh;
-         padding:14px 14px calc(14px + env(safe-area-inset-bottom)); border-radius:18px 18px 0 0;
-         background:hsl(240 10% 9%); border-top:1px solid var(--line);
+         padding:14px 14px calc(14px + env(safe-area-inset-bottom)); border-radius:var(--r) var(--r) 0 0;
+         background:var(--ice-2); border-top:1px solid var(--line);
          box-shadow:0 -18px 40px rgba(0,0,0,.55);
          transform:translateY(105%); visibility:hidden;
          transition:transform .32s cubic-bezier(.22,1,.36,1), visibility 0s linear .32s; }
 .sheet.open { transform:none; visibility:visible; transition:transform .32s cubic-bezier(.22,1,.36,1); }
 .sheet .nation-list { flex:1; max-height:none; min-height:0; }
 .sheet .nat { padding:11px 10px; }
-.sheet .nat-name { font-size:.9rem; }
+.sheet .nat-name { font-size:var(--t-body); }
 .fav-grid { flex:1; min-height:0; overflow-y:auto; grid-template-columns:1fr; gap:3px; }
 .fav-opt { padding:9px 10px; }
 .fav-opt b { width:38px; flex-shrink:0; color:var(--fg-mute); }
-.fav-opt span:not(.crest-slot):not(.ini) { font-size:.9rem; }
+.fav-opt span:not(.crest-slot):not(.ini) { font-size:var(--t-body); }
 .sheet-open .sheet-scrim { display:block; position:fixed; inset:0; z-index:1100; background:rgba(0,0,0,.6); }
 body.sheet-open { overflow:hidden; }
 
@@ -76,20 +74,19 @@ body.sheet-open { overflow:hidden; }
 .sim-page:has(#view-summary.is-active) { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
 .sum-shell > .sum-rail { animation:none; }
 .sum-shell:not([data-sec="overview"]) .sum-bands { display:none; }
-.sum-shell:not([data-sec="overview"]) .sp-chip:nth-of-type(n+3) { display:none; }   /* a compact hero off Overview */
-.sum-tabs { position:sticky; top:var(--header-h); z-index:50; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.sum-shell:not([data-sec="overview"]) :is(.sh-bio, .sv-line, .hof-case, .sv-amb) { display:none; }   /* a compact hero off Overview */
+.sum-tabs { position:sticky; top:var(--header-h); z-index:50; }
 .sum-tab[aria-selected="true"] { color:var(--accent); }
 .sum-actions { position:fixed; left:0; right:0; bottom:0; z-index:950;
                display:grid; grid-template-columns:repeat(4, minmax(0,1fr)) 1.4fr; gap:4px;
                padding:7px 8px calc(7px + env(safe-area-inset-bottom));
-               background:hsl(240 10% 6% / .97); border-top:1px solid var(--line);
-               backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+               background:color-mix(in srgb, var(--paper) 97%, transparent); border-top:1px solid var(--line); }
 .sum-actions .act-btn { flex-direction:column; justify-content:center; gap:2px; min-height:52px; padding:6px 2px;
-                        border:0; border-radius:12px; background:transparent; font-size:.7rem; }
-.sum-actions .act-btn.act-primary { background:var(--fg); color:#0a0a0c; }
+                        border:0; border-radius:var(--r); background:transparent; font-size:var(--t-small); }
+.sum-actions .act-btn.act-primary { background:var(--fg); color:var(--paper); }
 .act-msg { position:fixed; left:50%; bottom:calc(78px + env(safe-area-inset-bottom)); transform:translateX(-50%);
-           z-index:960; pointer-events:none; white-space:nowrap; padding:8px 14px; border-radius:999px;
-           background:hsl(240 10% 12%); border:1px solid var(--line); }
+           z-index:960; pointer-events:none; white-space:nowrap; padding:8px 14px; border-radius:var(--r-round);
+           background:color-mix(in srgb, var(--ink) 9%, var(--paper)); border:1px solid var(--line); }
 
 /* The career screen drops the card frame: it is the whole screen. */
 .sim-page:has(#view-career.is-active) { padding:0 0 calc(76px + env(safe-area-inset-bottom)); }
@@ -108,24 +105,24 @@ body.sheet-open { overflow:hidden; }
    Two lines, pinned: badge | name, age / club, role. On the Career tab
    it opens up into the full card (salary, totals, chart, trophies). */
 .cv-player { position:sticky; top:var(--header-h); z-index:60; border-radius:0; padding:8px 14px;
-             background:hsl(240 10% 9% / .97); border-bottom:1px solid var(--line);
-             backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+             background:color-mix(in srgb, var(--ice-2) 97%, transparent); border-bottom:1px solid var(--line); }
 .cv:not([data-tab="history"]) .panel-inner { display:grid; grid-template-columns:auto minmax(0,1fr) auto;
                                               column-gap:11px; row-gap:1px; align-items:center; }
 .cv:not([data-tab="history"]) .panel-top,
 .cv:not([data-tab="history"]) .panel-id { display:contents; }
-.cv:not([data-tab="history"]) .ovr-badge { grid-column:1; grid-row:1 / span 2; width:48px; height:48px; border-radius:12px; }
-.cv:not([data-tab="history"]) .ovr-value { font-size:1.4rem; }
+.cv:not([data-tab="history"]) .ovr-badge { grid-column:1; grid-row:1 / span 2; width:48px; height:48px; border-radius:var(--r); }
+.cv:not([data-tab="history"]) .ovr-value { font-size:var(--t-h2); }
 .cv:not([data-tab="history"]) .ovr-label { margin-bottom:0; }
-.cv:not([data-tab="history"]) .panel-name { grid-column:2; grid-row:1; font-size:1rem; }
+.cv:not([data-tab="history"]) .panel-name { grid-column:2; grid-row:1; font-size:var(--t-body); }
 .cv:not([data-tab="history"]) .panel-age { grid-column:3; grid-row:1; text-align:right; }
 .cv:not([data-tab="history"]) .club-block { grid-column:2; grid-row:2; padding:0; border:0; }
-.cv:not([data-tab="history"]) .club-name { font-size:.8rem; font-weight:700; color:var(--fg-dim); }
+.cv:not([data-tab="history"]) .club-name { font-size:var(--t-small); font-weight:700; color:var(--fg-dim); }
 .cv:not([data-tab="history"]) .crest-slot.sm { width:18px; height:18px; }
 .cv:not([data-tab="history"]) .panel-chips { grid-column:3; grid-row:2; justify-content:flex-end; }
 .cv:not([data-tab="history"]) .panel-chips .chip:not(.chip-role):not(.chip-tax),
 .cv:not([data-tab="history"]) .league-line,
 .cv:not([data-tab="history"]) .value-row,
+.cv:not([data-tab="history"]) .skill-grid,
 .cv:not([data-tab="history"]) .totals-bar,
 .cv:not([data-tab="history"]) .totals-cap,
 .cv:not([data-tab="history"]) .panel-scout,
@@ -141,15 +138,15 @@ body.sheet-open { overflow:hidden; }
             min-height:calc(100dvh - var(--header-h) - 66px - 76px - env(safe-area-inset-bottom)); }
 .cv-stage .dock { flex:1; background:transparent; border-radius:0; padding:0; gap:14px; }
 .cv-stage .dock-head { gap:4px; }
-.cv-stage .dock-title { font-size:1.3rem; letter-spacing:-.02em; }
-.cv-stage .dock-sub { font-size:.86rem; line-height:1.45; }
-.cv-stage .dock-flash { font-size:1.05rem; line-height:1.4; padding:0 8px; }
+.cv-stage .dock-title { font-size:var(--t-h2); letter-spacing:-.02em; }
+.cv-stage .dock-sub { font-size:var(--t-small); line-height:1.45; }
+.cv-stage .dock-flash { font-size:var(--t-body); line-height:1.4; padding:0 8px; }
 
 /* Choices are full-width cards, stacked, big enough for a thumb. */
 .cv-stage .dock-options, .cv-stage .dock-options.two { flex:0 0 auto; grid-template-columns:1fr; gap:10px; }
-.cv-stage .opt { align-items:stretch; text-align:left; gap:6px; padding:14px; border-radius:14px; min-height:64px; }
-.cv-stage .opt-name { font-size:.98rem; }
-.cv-stage .opt-effect { justify-content:flex-start; font-size:.74rem; padding:6px 10px; }
+.cv-stage .opt { align-items:stretch; text-align:left; gap:6px; padding:14px; border-radius:var(--r-0); min-height:64px; }
+.cv-stage .opt-name { font-size:var(--t-body); }
+.cv-stage .opt-effect { justify-content:flex-start; font-size:var(--t-small); padding:6px 10px; }
 .cv-stage .opt-odds.safe { justify-content:flex-start; }
 /* A club card: crest on the left, the details stacked beside it. */
 .cv-stage .opt:has(> .crest-slot) {
@@ -169,30 +166,29 @@ body.sheet-open { overflow:hidden; }
 .cv-stage .ol-link { padding:4px 0; }
 .cv-stage .recap-top { flex-direction:column; align-items:stretch; }
 .cv-stage .recap-ovr { flex-direction:row; justify-content:center; gap:10px; }
-.cv-stage .recap-stats b { font-size:1.25rem; }
-.cv-stage .recap-next, .cv-stage .po-continue, .cv-stage .po-next { flex:0 0 auto; align-self:stretch; justify-content:center; min-height:50px; font-size:.86rem; }
+.cv-stage .recap-stats b { font-size:var(--t-h2); }
+.cv-stage .recap-next, .cv-stage .po-continue, .cv-stage .po-next { flex:0 0 auto; align-self:stretch; justify-content:center; min-height:50px; font-size:var(--t-small); }
 .cv-stage .po-bgrid { max-height:none; grid-auto-columns:minmax(128px, 1fr); }
 .cv-stage .wheel-stage { width:120px; height:120px; }
 .cv-stage .net-stage { min-height:170px; }
 .cv-stage .net-svg { max-height:none; }
-.cv-stage .shot-btn { padding:15px 8px; font-size:.9rem; min-height:54px; }
+.cv-stage .shot-btn { padding:15px 8px; font-size:var(--t-body); min-height:54px; }
 
 /* ---------- The tab bar ---------- */
 .cv-tabs { position:fixed; left:0; right:0; bottom:0; z-index:950;
            display:grid; grid-template-columns:repeat(4, 1fr);
            padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-           background:hsl(240 10% 6% / .97); border-top:1px solid var(--line);
-           backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+           background:color-mix(in srgb, var(--paper) 97%, transparent); border-top:1px solid var(--line); }
 .tab-btn { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
-           padding:7px 0 5px; background:none; border:0; border-radius:10px;
-           color:var(--fg-mute); font-size:.7rem; font-weight:800; -webkit-tap-highlight-color:transparent; }
+           padding:7px 0 5px; background:none; border:0; border-radius:var(--r-1);
+           color:var(--fg-mute); font-size:var(--t-small); font-weight:800; -webkit-tap-highlight-color:transparent; }
 .tab-btn svg { width:22px; height:22px; }
 .tab-btn[aria-selected="true"] { color:var(--accent); }
-.tab-btn:active { background:rgba(255,255,255,.05); }
+.tab-btn:active { background:color-mix(in srgb, var(--ink) 5%, transparent); }
 .lbl-desk { display:none; }
 /* Something is waiting on the stage while you're in another tab. */
 .tab-btn.ping::after { content:""; position:absolute; top:5px; left:calc(50% + 9px); width:9px; height:9px;
-                       border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px hsl(240 10% 6%);
+                       border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px var(--paper);
                        animation:blink 1.2s ease-in-out infinite; }
 
 /* ---------- The other tabs ---------- */
@@ -203,21 +199,21 @@ body.sheet-open { overflow:hidden; }
 .history-row-inner { min-height:42px; }
 .history-head, .history-row-inner { grid-template-columns:28px minmax(0,1fr) 28px repeat(var(--stats,3), 28px); gap:3px; }
 /* The club column is narrow here: the name gives way with an ellipsis rather than slide under the OVR. */
-.h-club .h-name { font-size:.8rem; min-width:0; }
-.h-detail { padding-left:12px; font-size:.78rem; }
+.h-club .h-name { font-size:var(--t-small); min-width:0; }
+.h-detail { padding-left:12px; font-size:var(--t-small); }
 
-.lg-select { font-size:16px; }   /* iOS zooms in on anything smaller */
+.lg-select { font-size:var(--t-body); }   /* iOS zooms in on anything smaller */
 .lg-row { grid-template-columns:22px 26px minmax(0,1fr) auto; padding:9px 10px; }
 .lg-row .meter { display:none; }
 .st-row { grid-template-columns:30px 26px minmax(0,1fr) auto 30px; }
-.lg-name { font-size:.84rem; }
+.lg-name { font-size:var(--t-small); }
 
 .nt-strip { grid-template-columns:auto minmax(0,1fr); gap:8px; }
 .nts-medals { grid-column:1 / -1; justify-content:flex-start; }
 
 @media (max-width: 380px) {
     .history-head, .history-row-inner { grid-template-columns:24px minmax(0,1fr) 27px repeat(var(--stats,3), 27px); gap:3px; }
-    .h-club .h-name { font-size:.74rem; }
+    .h-club .h-name { font-size:var(--t-small); }
     .cv-stage { padding:14px 10px 18px; }
 }
 
@@ -235,3 +231,34 @@ body.sheet-open { overflow:hidden; }
 .pg { grid-template-columns:max-content 64px minmax(0,1fr); }
 .pg-rival { grid-column:2 / -1; }
 .around { grid-template-columns:1fr; }
+
+/* ---------- 2b: the scorebug ----------
+   On the career screen the player bar is the top of the screen, filled in your club's
+   colours, with the settings menu behind its ⋯. */
+body:has(#view-career.is-active) .page-menu { display:none; }   /* the scorebug's ⋯ opens the menu here */
+.cv-player { display:flex; align-items:center; gap:var(--s2); }
+.cv-player .panel-inner { flex:1; min-width:0; }
+.sb-menu { display:grid; place-items:center; flex-shrink:0; order:2; width:40px; height:40px;
+           background:none; color:inherit; border:1px solid color-mix(in srgb, currentColor 35%, transparent);
+           border-radius:var(--r-1); font:800 var(--t-h2)/1 var(--f-display); cursor:pointer; }
+.cv:not([data-tab="history"]) .cv-player { background:var(--club); color:var(--club-ink);
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px; border-bottom:0; box-shadow:inset 0 -3px 0 var(--club-2); }
+.cv:not([data-tab="history"]) .cv-player :is(.panel-crest, .panel-veil) { display:none; }
+.cv:not([data-tab="history"]) .panel-name { font:800 var(--t-h2)/1.05 var(--f-display); text-transform:uppercase; letter-spacing:.01em; }
+.cv:not([data-tab="history"]) :is(.club-name, .panel-age) { color:var(--club-ink); font-weight:600; }   /* full ink: AA on any club (sim-check) */
+.cv:not([data-tab="history"]) .panel-chips .chip { background:none; color:var(--club-ink);   /* outlined: the text sits on the fill itself */
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--club-ink) 50%, transparent); }
+.cv[data-tab="history"] .sb-menu { position:absolute; top:var(--s3); right:var(--s3); z-index:2; }
+.cv[data-tab="history"] .panel-jersey { margin-right:48px; }   /* room for the ⋯ menu beside it */
+/* Many options (the skill picks): tighter cards, one line for the effect. */
+.cv-stage .dock-options:has(> .opt:nth-child(5)) { gap:6px; }
+.cv-stage .dock-options:has(> .opt:nth-child(5)) .opt { padding:10px 12px; min-height:0; gap:3px; }
+/* No hover on a phone: a chevron says the card is a button (club cards have their crest and pay instead). */
+.cv-stage .opt:not(:has(> .crest-slot)):not(.opt-quick) { padding-right:36px; }
+.cv-stage .opt:not(:has(> .crest-slot)):not(.opt-quick)::after { content:"›"; position:absolute; right:12px; top:50%; translate:0 -50%;
+    font:700 var(--t-h2)/1 var(--f-display); color:var(--ink-3); }
+/* A lower third sits above the tab bar. */
+.big-day.t1 { bottom:calc(84px + env(safe-area-inset-bottom)); }
+/* A quiet exit keeps the phone's chevron (it's still a button), with room for it. */
+.cv-stage .dock-options .opt.opt-exit { padding-right:36px; }
+.cv-stage .dock-options .opt.opt-exit::after { font-size:var(--t-body); color:inherit; }

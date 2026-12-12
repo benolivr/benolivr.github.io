@@ -3,29 +3,29 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0a0a0c">
+    <meta name="theme-color" content="#EEF2F4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0C1116" media="(prefers-color-scheme: dark)">
     <title>Hockey Career Simulator</title>
     <meta name="description" content="Hockey career simulator. Create a player, sign for real clubs from the NHL to the SHL, and chase Olympic gold.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏒</text></svg>">
-    <link rel="stylesheet" href="./hockeysim-files/fonts.css?v=e4055f8754">
-    <link rel="stylesheet" href="./hockeysim-files/header.css?v=e4055f8754">
-    <link rel="stylesheet" href="./hockeysim-files/careersim.css?v=e4055f8754">
+    <link rel="stylesheet" href="./hockeysim-files/fonts.css?v=48f2173bc5">
+    <link rel="stylesheet" href="./hockeysim-files/tokens.css?v=48f2173bc5">
+    <link rel="stylesheet" href="./hockeysim-files/header.css?v=48f2173bc5">
+    <link rel="stylesheet" href="./hockeysim-files/careersim.css?v=48f2173bc5">
     <!-- Two designs for the career screen: one per shape of screen. -->
-    <link rel="stylesheet" href="./hockeysim-files/desktop.css?v=e4055f8754" media="(min-width: 1000px)">
-    <link rel="stylesheet" href="./hockeysim-files/phone.css?v=e4055f8754" media="(max-width: 999.98px)">
+    <link rel="stylesheet" href="./hockeysim-files/desktop.css?v=48f2173bc5" media="(min-width: 1000px)">
+    <link rel="stylesheet" href="./hockeysim-files/phone.css?v=48f2173bc5" media="(max-width: 999.98px)">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="global-header">
-    <nav class="navbar-main">
-        <span class="brand">Hockey Career <span>Sim</span> 🏒</span>
-        <div class="nav-actions">
+<!-- No header: the settings live in one menu, opened by the ⋯ chip (the scorebug's own on the phone's career screen). -->
+<button class="page-menu" type="button" popovertarget="navActions" aria-label="Menu: achievements, speed, theme, motion">⋯</button>
+<div class="nav-actions" id="navActions" popover>
             <button class="motion-toggle" id="achBtn" type="button" aria-label="Achievements">🏅<span> Achievements</span></button>
             <button class="motion-toggle" id="paceBtn" type="button" aria-label="Game speed: Normal. Change it">▶<span> Normal</span></button>
+            <button class="motion-toggle" id="themeBtn" type="button" aria-label="Theme: Auto. Change it">◐<span> Auto</span></button>
             <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">Low motion</button>
-        </div>
-    </nav>
-</header>
+</div>
 
 
 <main class="sim-page" id="main">
@@ -41,80 +41,48 @@
             <div class="setup-body setup-create">
                 <div class="creator">
 
-                    <!-- The player you're making, updated as you go -->
-                    <section class="cr-preview stagger">
-                        <span class="setup-eyebrow">Create your player</span>
-                        <div class="jersey-box">
-                            <svg viewBox="0 18 240 214" class="jersey-svg dressed" id="jerseySvg" aria-hidden="true" style="--j-primary: #b22234; --j-secondary: #3c3b6e;">
-                                <!-- The back of a home jersey (same cut as the career screen's, see jerseyHtml) -->
-                                <defs>
-                                    <clipPath id="jClip"><path d="M92 28 Q120 42 148 28 L182 36 Q214 46 226 78 L236 150 L200 158 L186 104 L186 226 L54 226 L54 104 L40 158 L4 150 L14 78 Q26 46 58 36 Z"></path></clipPath>
-                                    <linearGradient id="jShadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"></stop><stop offset=".45" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".22"></stop></linearGradient>
-                                    <linearGradient id="jShadeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"></stop><stop offset=".25" stop-color="#000" stop-opacity="0"></stop><stop offset=".75" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></linearGradient>
-                                </defs>
-                                <g clip-path="url(#jClip)">
-                                    <rect class="j-body" x="0" y="0" width="240" height="240"></rect>
-                                    <polygon class="j-accent" points="8.4,118.32 7.9,121.92 45.46,136.94 46.16,134.24"></polygon><polygon class="j-accent" points="231.6,118.32 232.1,121.92 194.54,136.94 193.84,134.24"></polygon><polygon class="j-trim" points="7.9,121.92 6.4,132.72 43.36,145.04 45.46,136.94"></polygon><polygon class="j-trim" points="232.1,121.92 233.6,132.72 196.64,145.04 194.54,136.94"></polygon><polygon class="j-accent" points="6.4,132.72 5.9,136.32 42.66,147.74 43.36,145.04"></polygon><polygon class="j-accent" points="233.6,132.72 234.1,136.32 197.34,147.74 196.64,145.04"></polygon>
-                                    <rect class="j-accent" x="0" y="182" width="240" height="5"></rect>
-                                    <rect class="j-trim" x="0" y="187" width="240" height="17"></rect>
-                                    <rect class="j-accent" x="0" y="204" width="240" height="5"></rect>
-                                    <path class="j-trim" d="M88 26 Q120 40 152 26 L152 34 Q120 48 88 34 Z"></path>
-                                    <path d="M54 104 L60 178 M186 104 L180 178" stroke="#000" stroke-opacity=".18" stroke-width="3" fill="none"></path>
-                                    <rect x="0" y="0" width="240" height="240" fill="url(#jShadeH)"></rect>
-                                    <rect x="0" y="0" width="240" height="240" fill="url(#jShadeV)"></rect>
-                                </g>
-                                <path d="M92 28 Q120 42 148 28 L182 36 Q214 46 226 78 L236 150 L200 158 L186 104 L186 226 L54 226 L54 104 L40 158 L4 150 L14 78 Q26 46 58 36 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2.5" stroke-linejoin="round"></path>
-                                <text id="jerseyName" class="jersey-name" x="120" y="84" text-anchor="middle">LAST NAME</text>
-                                <text id="jerseyNumber" class="jersey-number" x="120" y="160" text-anchor="middle">00</text>
-                            </svg>
-                            <div class="jersey-flag" id="jerseyFlag" aria-hidden="true"></div>
-                        </div>
-                        <div class="cr-card">
-                            <span class="cr-name" id="prevName">LAST NAME</span>
-                            <div class="cr-chips" id="prevChips"></div>
-                        </div>
-                    </section>
+                    <!-- The start screen: your stall in the dressing room, under the lights. The
+                         nameplate is hockey tape you write on, the jersey hangs on the hook and dresses
+                         itself, position goes on the coach's whiteboard, and the program's bio writes
+                         itself as you go (renderPreview), with blanks for what's still missing. -->
+                    <header class="cr-mast stagger">
+                        <span class="cr-brand">Hockey Career Simulator</span>
+                        <h1 class="cr-hook">Every career starts with an empty&nbsp;stall.</h1>
+                    </header>
 
-                    <section class="cr-sec cr-identity stagger">
-                        <h2 class="c-label">Identity</h2>
-                        <div class="field">
-                            <label for="firstNameInput">First name <span class="field-opt">optional</span></label>
-                            <div class="inp-wrap">
-                                <span class="inp-ico" aria-hidden="true">A</span>
-                                <input type="text" id="firstNameInput" class="inp" placeholder="Alex" maxlength="20" autocomplete="off" aria-describedby="firstNameCount">
+                    <section class="cr-stall cr-identity stagger" aria-label="Your name and number">
+                        <div class="cr-plate">
+                            <label class="tape tape-first">
+                                <span class="sr-only">First name (optional)</span>
+                                <input type="text" id="firstNameInput" class="inp" placeholder="First name" maxlength="20" autocomplete="off" aria-describedby="firstNameCount">
                                 <span class="inp-hint" id="firstNameCount">0/20</span>
-                            </div>
-                        </div>
-                        <div class="field">
-                            <label for="lastNameInput">Last name</label>
-                            <div class="inp-wrap">
-                                <span class="inp-ico" aria-hidden="true">A</span>
-                                <input type="text" id="lastNameInput" class="inp" placeholder="Ovechkin" maxlength="20" autocomplete="off" aria-describedby="nameCount">
-                                <span class="inp-hint" id="nameCount">0/20</span>
-                            </div>
-                        </div>
-                        <div class="field-row">
-                            <div class="field">
-                                <label for="numberInput">Number</label>
-                                <div class="inp-wrap">
-                                    <span class="inp-ico" aria-hidden="true">#</span>
+                            </label>
+                            <div class="tape tape-main">
+                                <label class="tape-last">
+                                    <span class="sr-only">Last name</span>
+                                    <input type="text" id="lastNameInput" class="inp" placeholder="Your name" maxlength="20" autocomplete="off" aria-describedby="nameCount">
+                                    <span class="inp-hint" id="nameCount">0/20</span>
+                                </label>
+                                <label class="tape-num">
+                                    <span class="tape-hash" aria-hidden="true">#</span>
+                                    <span class="sr-only">Number</span>
                                     <input type="text" id="numberInput" class="inp" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="00" autocomplete="off">
-                                </div>
+                                </label>
                             </div>
-                            <div class="field">
-                                <label id="handLabel">Shoots</label>
-                                <div class="seg" role="group" aria-labelledby="handLabel">
-                                    <span class="seg-slider" id="segSlider"></span>
-                                    <button class="seg-btn" data-hand="left" type="button" aria-pressed="false">Left</button>
-                                    <button class="seg-btn" data-hand="right" type="button" aria-pressed="false">Right</button>
-                                </div>
-                            </div>
+                        </div>
+                        <div class="jersey-box">
+                            <svg viewBox="-4 -4 328 316" class="jersey-svg dressed" id="jerseySvg" aria-hidden="true" style="--j-primary: #b22234; --j-secondary: #3c3b6e;">
+                                <!-- The back of a home jersey: the cut is drawn by initSetup (jerseyCloth, shared with the club's jersey) -->
+                                <g class="j-cloth"></g>
+                                <text id="jerseyName" class="jersey-name" x="160" y="83.8" text-anchor="middle">LAST NAME</text>
+                                <text id="jerseyNumber" class="jersey-number" x="160" y="182.7" text-anchor="middle">00</text>
+                            </svg>
                         </div>
                     </section>
 
-                    <section class="cr-sec cr-position stagger">
-                        <h2 class="c-label">Position</h2>
-                        <div class="rink" role="group" aria-label="Position">
+                    <section class="cr-board cr-position stagger" aria-labelledby="posLabel">
+                        <h2 class="board-label" id="posLabel">Where do you play?</h2>
+                        <div class="rink" role="group" aria-labelledby="posLabel">
                             <svg class="rink-svg" viewBox="0 0 170 400" aria-hidden="true">
                                 <!-- An NHL rink to scale: 85 by 200 feet, 2 units a foot -->
                                 <rect class="ice" x="1" y="1" width="168" height="398" rx="56"></rect>
@@ -142,38 +110,41 @@
                                 <rect class="goal" x="79" y="15" width="12" height="7" rx="2"></rect>
                                 <rect class="goal" x="79" y="378" width="12" height="7" rx="2"></rect>
                             </svg>
-                            <button class="rink-pos" data-pos="LW" type="button" aria-label="Left wing" aria-pressed="false" style="left:20%;top:20%"><b>LW</b><span>Left W.</span></button>
-                            <button class="rink-pos" data-pos="C" type="button" aria-label="Centre" aria-pressed="false" style="left:50%;top:13%"><b>C</b><span>Center</span></button>
-                            <button class="rink-pos" data-pos="RW" type="button" aria-label="Right wing" aria-pressed="false" style="left:80%;top:20%"><b>RW</b><span>Right W.</span></button>
-                            <button class="rink-pos" data-pos="D" type="button" aria-label="Defence" aria-pressed="false" style="left:50%;top:63%"><b>D</b><span>Defense</span></button>
-                            <button class="rink-pos" data-pos="G" type="button" aria-label="Goalie" aria-pressed="false" style="left:50%;top:88%"><b>G</b><span>Goalie</span></button>
+                            <button class="rink-pos" data-pos="LW" type="button" aria-label="Left wing" aria-pressed="false"><b>LW</b><span>Left W.</span></button>
+                        <button class="rink-pos" data-pos="C" type="button" aria-label="Centre" aria-pressed="false"><b>C</b><span>Center</span></button>
+                        <button class="rink-pos" data-pos="RW" type="button" aria-label="Right wing" aria-pressed="false"><b>RW</b><span>Right W.</span></button>
+                        <button class="rink-pos" data-pos="D" type="button" aria-label="Defence" aria-pressed="false"><b>D</b><span>Defense</span></button>
+                        <button class="rink-pos" data-pos="G" type="button" aria-label="Goalie" aria-pressed="false"><b>G</b><span>Goalie</span></button>
                         </div>
+                        <div class="board-hand">
+                            <span class="board-label" id="handLabel">Shoots</span>
+                            <div class="seg" role="group" aria-labelledby="handLabel">
+                                <span class="seg-slider" id="segSlider"></span>
+                                <button class="seg-btn" data-hand="left" type="button" aria-pressed="false">Left</button>
+                                <button class="seg-btn" data-hand="right" type="button" aria-pressed="false">Right</button>
+                            </div>
+                        </div>
+                        <p class="board-note" id="boardNote"></p>
                     </section>
 
-                    <section class="cr-sec cr-nation stagger">
-                        <h2 class="c-label">Nationality</h2>
-                        <button type="button" class="pick-row" id="nationPick" data-sheet="nationSheet" aria-haspopup="dialog" aria-label="Nationality: none chosen">Choose a country</button>
-                        <div class="sheet" id="nationSheet" role="dialog" aria-label="Nationality">
-                            <div class="sheet-head"><b>Nationality</b><button type="button" class="sheet-close" aria-label="Close">×</button></div>
-                            <div class="inp-wrap">
-                                <span class="inp-ico" aria-hidden="true">⌕</span>
-                                <input type="text" id="nationSearch" class="inp" placeholder="Search country..." autocomplete="off" aria-label="Search countries" aria-controls="nationGrid">
-                            </div>
-                            <div id="nationGrid" class="nation-list" role="listbox" aria-label="Countries"></div>
+                    <section class="cr-tags stagger" aria-label="Where you're from">
+                        <div class="tag-row cr-nation">
+                            <span class="tag-key" id="nationKey">From</span>
+                            <button type="button" class="pick-row" id="nationPick" data-sheet="nationSheet" aria-haspopup="dialog" aria-label="Nationality: none chosen">Choose a country</button>
                         </div>
+                        <div class="tag-row cr-fav">
+                            <span class="tag-key">Grew up cheering for</span>
+                            <button type="button" class="pick-row" id="favPick" data-sheet="favSheet" aria-haspopup="dialog" aria-label="Favourite team: none">None</button>
+                        </div>
+                        <p class="tag-note">A favourite club gets a little better every year, and is keener to draft you.</p>
                         <label class="ban-toggle" title="The IIHF has suspended Russia and Belarus from its events since 2022">
                             <input type="checkbox" id="iihfBan" checked> Russia and Belarus suspended from IIHF events (since 2022)
                         </label>
                     </section>
 
-                    <section class="cr-sec cr-fav stagger">
-                        <h2 class="c-label">Favourite team</h2>
-                        <span class="field-hint">A little better every year, and keener to draft you</span>
-                        <button type="button" class="pick-row" id="favPick" data-sheet="favSheet" aria-haspopup="dialog" aria-label="Favourite team: none">None</button>
-                        <div class="sheet" id="favSheet" role="dialog" aria-label="Favourite team">
-                            <div class="sheet-head"><b>Favourite team</b><button type="button" class="sheet-close" aria-label="Close">×</button></div>
-                            <div class="fav-grid" id="favGrid" role="group" aria-label="Favourite team"></div>
-                        </div>
+                    <section class="cr-program stagger" aria-label="Your player">
+                        <span class="cr-program-kick">In the program</span>
+                        <p class="cr-bio" id="prevBio" aria-live="polite"></p>
                     </section>
 
                     <!-- Not inside an animated section: on the phone this bar is position:fixed -->
@@ -185,6 +156,20 @@
                         <p class="daily-note" id="dailyNote" hidden></p>
                         <p class="start-note" id="startNote" role="status" hidden></p>
                     </div>
+
+                    <!-- The pickers: outside every animated section (a fixed sheet inside a transformed one is trapped in it) -->
+                    <div class="sheet" id="nationSheet" role="dialog" aria-label="Nationality">
+                            <div class="sheet-head"><b>Nationality</b><button type="button" class="sheet-close" aria-label="Close">×</button></div>
+                            <div class="inp-wrap">
+                                <span class="inp-ico" aria-hidden="true">⌕</span>
+                                <input type="text" id="nationSearch" class="inp" placeholder="Search country..." autocomplete="off" aria-label="Search countries" aria-controls="nationGrid">
+                            </div>
+                            <div id="nationGrid" class="nation-list" role="listbox" aria-label="Countries"></div>
+                        </div>
+                    <div class="sheet" id="favSheet" role="dialog" aria-label="Favourite team">
+                            <div class="sheet-head"><b>Favourite team</b><button type="button" class="sheet-close" aria-label="Close">×</button></div>
+                            <div class="fav-grid" id="favGrid" role="group" aria-label="Favourite team"></div>
+                        </div>
                 </div>
                 <div class="sheet-scrim"></div>
             </div>
@@ -199,6 +184,7 @@
 
                 <!-- The player: a full card on desktop, a slim bar on the phone -->
                 <aside class="cv-player player-panel">
+                    <button class="sb-menu" type="button" popovertarget="navActions" aria-label="Menu: achievements, speed, theme, motion">⋯</button>
                     <div class="panel-crest" id="panelCrest"></div>
                     <div class="panel-veil"></div>
 
@@ -214,6 +200,7 @@
                                     <span class="chip chip-pos" id="chipPos">—</span>
                                     <span class="chip chip-role" id="chipRole"></span>
                                     <span class="chip chip-next" id="chipNext" hidden></span>
+                                    <span class="chip chip-amb" id="chipAmb" hidden></span>
                                     <span class="chip chip-tax" id="chipTax" hidden></span>
                                 </div>
                                 <div class="panel-first" id="panelFirst" hidden></div>
@@ -242,6 +229,8 @@
                                 <span class="value-delta" id="valueDelta"></span>
                             </span>
                         </div>
+
+                        <div class="skill-grid" id="skillGrid" aria-label="Skills: your OVR is their average"></div>
 
                         <div class="totals-cap">Pro career</div>
                         <div class="totals-bar" id="totalsBar"></div>
@@ -330,10 +319,10 @@
 
 <!-- defer: doesn't block painting, and runs in order. The build stamps every local file with one
      ?v= hash of their contents, so a browser never mixes old and new files. -->
-<script defer="" src="./hockeysim-files/leagues.js?v=e4055f8754"></script>
-<script defer="" src="./hockeysim-files/crests.js?v=e4055f8754"></script>
+<script defer="" src="./hockeysim-files/leagues.js?v=48f2173bc5"></script>
+<script defer="" src="./hockeysim-files/crests.js?v=48f2173bc5"></script>
 <!-- The game: built from v2/src by tools/build.js (npm run build). -->
-<script defer="" src="./hockeysim-files/game.js?v=e4055f8754"></script>
+<script defer="" src="./hockeysim-files/game.js?v=48f2173bc5"></script>
 
 </body>
 </html>

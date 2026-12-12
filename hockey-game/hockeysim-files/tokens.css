@@ -1,0 +1,87 @@
+/* Design tokens: Program & Scoresheet (notes/ui-audit/identity.md).
+   Every size, colour, space, radius, shadow and timing in the UI comes from here.
+   Not linked into the game yet (Phase 2); the Phase 1 mockups use it.
+   Fonts are declared in fonts.css, next to each page, so their paths resolve.
+
+   Two everyday themes from one set of tokens: each colour is light-dark(day, dark).
+   The device's setting picks one; data-theme="light" or "dark" on <html> overrides it.
+   "Lights down" (big moments) is a third look, darker still, used in both. */
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+:root {
+    /* Type: three faces, five sizes (each about 1.5x the last; every font size in the UI is one of these) */
+    --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --f-ui:      'Big Shoulders Text', 'Arial Narrow', sans-serif;
+    --f-prose:   'Newsreader', Georgia, serif;
+    --t-hero: 64px;  --t-h1: 40px;  --t-h2: 26px;  --t-body: 17px;  --t-small: 13px;
+    /* Roles, not sizes: the Phase 1 mockups' names */
+    --t-stat: var(--t-h2); --t-prose: var(--t-body); --t-ui: var(--t-body); --t-kick: var(--t-small);
+
+    /* Surfaces and ink. Day: ice, program paper, ink. Dark: the rink from the press box */
+    --ice:    light-dark(#EEF2F4, #0C1116);
+    --ice-2:  light-dark(#E1E8ED, #121920);
+    --paper:  light-dark(#FBFAF6, #161E26);
+    --ink:    light-dark(#0E1A26, #E9EEF2);
+    --ink-2:  light-dark(#46525E, #AEB9C3);
+    --ink-3:  light-dark(#5F6B76, #8B97A3);   /* the faintest text: 4.8:1 day, 5.7:1 dark (worst background) */
+    --rule:   light-dark(#CBD3D9, #2A3541);
+    --rule-2: light-dark(#E4E9EC, #1E2730);
+
+    /* Accents: one sharp, one informational, one for titles */
+    --red:    light-dark(#C8102E, #FF5A6A);   /* goal red: scoring, records */
+    --blue:   light-dark(#0B4EA2, #7DB0FF);   /* blue line: odds, projections, links */
+    --crease: light-dark(#9CC3EA, #24415F);   /* fills */
+    --gold:   light-dark(#B8892B, #C99A3A);   /* titles only: fills and bars */
+    --gold-ink: light-dark(#8A6516, #E2B85A); /* gold text */
+    --silver-ink: light-dark(#5B6470, #D6DBE4); /* silver medal text */
+    --bronze-ink: light-dark(#8A5528, #D89A62); /* bronze medal text */
+    --risk:   light-dark(#A85A00, #F2A33A);
+
+    /* Night: lights down, the same in both themes */
+    --night:   #05080B;
+    --night-2: #10161D;
+    --on-night: #EEF2F4;
+    --on-night-2: #9AA6B2;
+    --glow-red: #FF2A3D;
+    --on-night-gold: #E2B85A;   /* titles under the lights: 9:1 on night */
+
+    /* Your club, set per career (Phase 2: applyClubTheme, on <html> so the derived tokens below follow).
+       --club: the jersey body; --club-2: its stripe; --club-ink: text on --club;
+       --club-accent: the club tone that reads as an accent on this theme's background (3:1 or better). */
+    --club: #0E1A26;
+    --club-2: #CBD3D9;
+    --club-ink: #FFFFFF;
+    --club-accent: var(--blue);
+
+    /* Space: six steps */
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px;
+
+    /* Radius: three */
+    --r-0: 2px;   /* printed cards, tables */
+    --r-1: 6px;   /* buttons, inputs */
+    --r-round: 999px;
+
+    /* Elevation: three */
+    --e1: 0 1px 0 var(--rule);
+    --e2: 0 1px 0 var(--rule), 0 10px 24px -14px light-dark(rgb(14 26 38 / .35), rgb(0 0 0 / .7));
+    --e3: 0 0 0 1px rgb(255 255 255 / .06), 0 30px 80px -20px rgb(0 0 0 / .8);
+
+    /* Motion */
+    --wipe: 240ms;
+    --stagger: 50ms;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+
+    /* The rink under the page: your club's banner up top, skate scratches, the red line, a faceoff circle */
+    --ice-surface:
+        linear-gradient(to bottom, color-mix(in srgb, var(--club) 26%, transparent), color-mix(in srgb, var(--club) 6%, transparent) 320px, transparent 520px),
+        repeating-linear-gradient(112deg, light-dark(rgb(14 26 38 / .022), rgb(255 255 255 / .018)) 0 1px, transparent 1px 11px),
+        repeating-linear-gradient(68deg, light-dark(rgb(14 26 38 / .016), rgb(255 255 255 / .012)) 0 1px, transparent 1px 17px),
+        radial-gradient(circle at 50% 340px, transparent 0 209px, light-dark(rgb(200 16 46 / .07), rgb(255 90 106 / .08)) 210px 213px, transparent 214px),
+        linear-gradient(to bottom, transparent 0 338px, light-dark(rgb(200 16 46 / .06), rgb(255 90 106 / .07)) 338px 344px, transparent 344px),
+        linear-gradient(to bottom, light-dark(#F4F7F9, #0F151B), var(--ice) 60%);
+    /* Your club's sock stripes */
+    --stripes: linear-gradient(to bottom, var(--club) 0 38%, var(--club-2) 38% 50%, var(--club) 50% 62%, var(--club-2) 62% 74%, var(--club) 74%);
+}
