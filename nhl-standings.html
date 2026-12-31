@@ -9,10 +9,10 @@
     <meta property="og:title" content="NHL Standings | Ben Oliver">
     <meta property="og:description" content="Live NHL standings recalculated with 3-2-1-0 scoring (three points for a regulation win), by division, conference and wild card.">
     <meta property="og:url" content="https://benoliver.dev/nhl-standings.html">
-    <meta property="og:image" content="https://benoliver.dev/images/og-card.png">
+    <meta property="og:image" content="https://benoliver.dev/images/og-nhl-standings.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Ben Oliver: machine learning for cognitive neuroscience">
+    <meta property="og:image:alt" content="NHL standings with 3-2-1-0 scoring: 3 points for a regulation win, 2 for an OT or shootout win, 1 for an OT or shootout loss, and 0 for a regulation loss">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2370002e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EBO%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,52 +21,81 @@
     <link rel="stylesheet" href="styles.css?v=13">
     <script src="theme.js?v=1"></script>
 	<style>
-		/* Colors come from styles.css tokens or light-dark() pairs, so the table follows the site theme. */
-		.standings-shell { margin-top: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; }
+		/* This page only: a white ground and neutral greys in place of the site's paper and maroon, so the
+		   team logos and the status colors are the only color. The tokens are overridden on <main>, which
+		   leaves the site header and footer as they are. light-dark() follows the site theme toggle. */
+		body { background: light-dark(#fff, #121212); }
+		main {
+			--paper: light-dark(#fff, #121212); --card: var(--paper);
+			/* Contrast against --paper: ink 21:1, muted 9.7:1 (WCAG AAA is 7:1), control borders 4.5:1 (AA for controls is 3:1). */
+			--ink: light-dark(#000, #f5f5f5); --muted: light-dark(#444, #bdbdbd); --rule: light-dark(#d9d9d9, #333);
+			--control: light-dark(#767676, #8f8f8f);
+			--heading: var(--ink); --accent: var(--ink);
+			/* The site serif has hairline strokes that wash out at table size on white, so this page's text
+			   uses the visitor's system sans. Overriding --serif also reaches the buttons that name it. */
+			--serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			font-family: var(--serif); font-variant-numeric: tabular-nums;
+			color: var(--ink);
+		}
 		.standings-title { margin-bottom: 8px; }
 		.standings-subtitle, .refresh-status { color: var(--muted); margin-bottom: 0; }
 		.refresh-status { font-size: var(--fs-sm); }
 		.standings-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
 		.refresh-btn, .tab-btn {
-			border: 1px solid var(--heading); background: transparent; color: var(--heading);
+			border: 1px solid var(--control); background: transparent; color: var(--ink);
 			border-radius: 999px; cursor: pointer; font: 600 var(--fs-sm)/1.2 var(--serif); transition: background .2s ease, color .2s ease;
 		}
 		.refresh-btn { padding: 5px 12px; }
-		.tab-btn { padding: 8px 14px; }
-		.refresh-btn:hover:not(:disabled), .refresh-btn:focus-visible,
-		.tab-btn:hover, .tab-btn:focus-visible, .tab-btn.active { background: var(--heading); color: var(--paper); }
+		.refresh-btn:hover:not(:disabled), .refresh-btn:focus-visible { background: var(--ink); color: var(--paper); }
+		/* Tabs are plain text with an underline on the open one. */
+		.tab-btn { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 2px; color: var(--muted); margin-bottom: -1px; }
+		.tab-btn:hover, .tab-btn:focus-visible, .tab-btn.active { color: var(--ink); }
+		.tab-btn.active { border-bottom-color: var(--ink); }
+		.tab-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 		.refresh-btn:disabled { opacity: 0.6; cursor: progress; }
-		.points-legend { margin-bottom: 16px; background: var(--paper); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 4px; font-size: var(--fs-sm); }
-		.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+		.points-legend { margin-bottom: 16px; color: var(--muted); font-size: var(--fs-sm); }
+		.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); }
 		.tab-panel { display: none; }
 		.tab-panel.active { display: block; animation: fadeInPanel 0.3s ease; }
 		@keyframes fadeInPanel { from { opacity: 0; transform: translateY(4px); } }
-		.panel-group-title { margin: 18px 0 10px; color: var(--heading); border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 2px; }
-		.table-wrap { overflow-x: auto; margin-bottom: 16px; border: 1px solid var(--rule); border-radius: 6px; background: light-dark(#fff, #1a1513); }
+		.panel-group-title { margin: 18px 0 10px; color: var(--heading); display: inline-block; }
+		.table-wrap { overflow-x: auto; margin-bottom: 16px; }
 		table { width: 100%; border-collapse: collapse; min-width: 860px; }
-		th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid light-dark(#ece8dc, #2d2420); white-space: nowrap; font-size: var(--fs-sm); }
-		th { background: light-dark(#6b0f2a, #3a1220); color: #fff; position: sticky; top: 0; z-index: 1; }
+		th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; font-size: var(--fs-sm); }
+		th { background: var(--paper); color: var(--ink); border-bottom-color: var(--ink); position: sticky; top: 0; z-index: 1; }
 		th.sortable { cursor: pointer; user-select: none; }
-		th.sortable:hover { background: light-dark(#8a0038, #4f1a2c); }
-		tbody tr:nth-child(even) { background: light-dark(#fffcf5, #1e1815); }
-		.rank { font-weight: bold; color: var(--heading); }
+		th button { all: unset; cursor: pointer; }
+		th button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+		th.sortable:hover { background: light-dark(#f2f2f2, #1f1f1f); }
+		tbody tr { background: var(--paper); }
+		.rank { font-weight: bold; }
 		.team-cell { display: flex; align-items: center; gap: 8px; }
+		.team-abbr { color: var(--muted); font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; }
 		/* NHL's logos are drawn for light grounds; in dark mode each sits on a small paper disc. */
-		.team-logo { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; border-radius: 50%; background: light-dark(transparent, #efe6d3); padding: light-dark(0, 2px); }
-		.playoff-spot { background: light-dark(#e6f3e6, #15241a) !important; }
-		.wildcard-spot { background: light-dark(#eaf3ff, #13202f) !important; }
-		.eliminated-spot { background: light-dark(#fff2f2, #28171a) !important; }
-		.status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: bold; }
-		.status-pill.division { background: light-dark(#e6f3e6, #1f3a25); color: light-dark(#1d6c1d, #96dca0); }
-		.status-pill.wildcard { background: light-dark(#eaf3ff, #1b2f4a); color: light-dark(#174a9f, #a3c6ff); }
-		.status-pill.out { background: light-dark(#ffe3e3, #3d1c1f); color: light-dark(#922020, #ffa8a8); }
+		.team-logo { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; border-radius: 50%; background: light-dark(transparent, #ececec); padding: light-dark(0, 2px); }
+		/* Playoff status is one color per row: a thin bar beside the team and the Status text. No row fills.
+		   --status is the text color (7:1 or better); --bar is brighter because a bar only needs 3:1. */
+		.playoff-spot { --status: light-dark(#166534, #96dca0); --bar: light-dark(#16a34a, #4ade80); }
+		.wildcard-spot { --status: light-dark(#1e40af, #a3c6ff); --bar: light-dark(#2563eb, #60a5fa); }
+		.eliminated-spot { --status: light-dark(#991b1b, #ffa8a8); --bar: light-dark(#dc2626, #f87171); }
+		td:has(.team-cell) { box-shadow: inset 4px 0 0 var(--bar, transparent); padding-left: 12px; }
+		.status-pill, .status-cell { color: var(--status); font-size: var(--fs-xs); }
 		.status-cell { font-weight: bold; }
 		.standings-loading, .standings-error { padding: 12px; border-radius: 6px; margin-top: 10px; }
-		.standings-loading { background: light-dark(#f5f5f5, #241d1a); }
+		.standings-loading { background: light-dark(#f5f5f5, #1c1c1c); }
 		.standings-error { background: light-dark(#ffe8e8, #3d1c1f); color: light-dark(#7b1717, #ffb3b3); }
+		/* Wide enough that no table scrolls sideways: drop the scroll box so the heading row sticks to the top of the window. */
+		@media (min-width: 1100px) { .table-wrap { overflow: clip; } }
+		@media (prefers-reduced-motion: reduce) { .tab-panel.active { animation: none; } }
 		@media (max-width: 768px) {
-			.standings-shell { padding: 14px; }
-			.tab-btn { padding: 8px 10px; }
+			.tabs { gap: 4px 16px; }
+			/* Phones: abbreviation only, so the numbers are on screen without scrolling sideways. */
+			.team-name { display: none; }
+			.team-abbr { color: inherit; font-size: var(--fs-sm); }
+			table { min-width: 0; }
+			td:has(.team-cell) { position: sticky; left: 0; background: inherit; }
+			th.team-col { left: 0; z-index: 2; }
+			th, td { padding: 8px 6px; }
 		}
 	</style>
 </head>
@@ -97,17 +126,19 @@
 			<div class="points-legend">
 				<strong>3-2-1-0 System:</strong>
 				3 pts for regulation win, 2 pts for OT/SO win, 1 pt for OT/SO loss, 0 pts for regulation loss.
+				<br>RW is regulation wins, GF goals for, GA goals against, and GD goal differential. Select a column heading to sort by it.
 			</div>
 
 			<div class="tabs" role="tablist" aria-label="Standings Views">
 				<button class="tab-btn active" role="tab" aria-selected="true" aria-controls="overall-panel" id="overall-tab" data-tab="overall-panel">Overall</button>
 				<button class="tab-btn" role="tab" aria-selected="false" aria-controls="conference-panel" id="conference-tab" data-tab="conference-panel">Conference</button>
 				<button class="tab-btn" role="tab" aria-selected="false" aria-controls="division-panel" id="division-tab" data-tab="division-panel">Division</button>
-				<button class="tab-btn" role="tab" aria-selected="false" aria-controls="comparison-panel" id="comparison-tab" data-tab="comparison-panel">System Delta</button>
+				<button class="tab-btn" role="tab" aria-selected="false" aria-controls="comparison-panel" id="comparison-tab" data-tab="comparison-panel">vs Official</button>
 				<button class="tab-btn" role="tab" aria-selected="false" aria-controls="ethics-panel" id="ethics-tab" data-tab="ethics-panel">Ethics</button>
 			</div>
 
-			<div id="loading-state" class="standings-loading">Loading standings from standings.json...</div>
+			<div id="loading-state" class="standings-loading">Loading standings...</div>
+			<noscript><div class="standings-error">This page needs JavaScript to load the standings.</div></noscript>
 			<div id="error-state" class="standings-error" style="display: none;"></div>
 
 			<div id="overall-panel" class="tab-panel active" role="tabpanel" aria-labelledby="overall-tab"></div>
@@ -231,15 +262,15 @@
 			const state = sortState[panelKey] || { key: null, direction: "desc" };
 			const isActive = state.key === key;
 			const ariaSort = isActive ? (state.direction === "asc" ? "ascending" : "descending") : "none";
-			const indicator = isActive ? (state.direction === "asc" ? " ▲" : " ▼") : " ↕";
-			return "<th class=\"sortable\" data-panel-key=\"" + panelKey + "\" data-sort-key=\"" + key + "\" aria-sort=\"" + ariaSort + "\">" + label + indicator + "</th>";
+			const indicator = isActive ? (state.direction === "asc" ? " ▲" : " ▼") : "";
+			return "<th class=\"sortable\" data-panel-key=\"" + panelKey + "\" data-sort-key=\"" + key + "\" aria-sort=\"" + ariaSort + "\"><button type=\"button\">" + label + indicator + "</button></th>";
 		}
 
 		function createTableHTML(teams, options = {}) {
 			const includeStatus = options.includeStatus === true;
 			const panelKey = options.panelKey || "overall";
 			let html = "<div class=\"table-wrap\"><table><thead><tr>";
-			html += buildSortableHeader("RK", "rankValue", panelKey) + "<th>Team</th>";
+			html += buildSortableHeader("RK", "rankValue", panelKey) + "<th class=\"team-col\">Team</th>";
 			html += buildSortableHeader("GP", "gamesPlayed", panelKey);
 			html += buildSortableHeader("RW", "regulationWins", panelKey);
 			html += buildSortableHeader("OT/SO W", "otSoWins", panelKey);
@@ -275,7 +306,7 @@
 				html += "<td class=\"rank\">" + (team.rankValue || (idx + 1)) + "</td>";
 				html += "<td><div class=\"team-cell\">" +
 					(team.teamLogo ? "<img class=\"team-logo\" src=\"" + team.teamLogo + "\" alt=\"" + team.teamAbbrev + " logo\">" : "") +
-					"<span>" + team.teamName + " (" + team.teamAbbrev + ")</span></div></td>";
+					"<span class=\"team-name\">" + team.teamName + "</span><span class=\"team-abbr\">" + team.teamAbbrev + "</span></div></td>";
 				html += "<td>" + team.gamesPlayed + "</td>";
 				html += "<td>" + team.regulationWins + "</td>";
 				html += "<td>" + team.otSoWins + "</td>";
@@ -358,21 +389,17 @@
 			return "Out";
 		}
 
+		// Shade a cell by sign and size: gains green, losses red, zero unshaded.
+		// If the whole column is on one side of zero, the smallest value is the faintest.
 		function getRWGCellStyleByRange(value, minValue, maxValue) {
-			if (maxValue === minValue) {
+			const top = Math.max(Math.abs(minValue), Math.abs(maxValue));
+			const bottom = minValue > 0 || maxValue < 0 ? Math.min(Math.abs(minValue), Math.abs(maxValue)) : 0;
+			if (!value || top === bottom) {
 				return "";
 			}
 
-			const normalized = (value - minValue) / (maxValue - minValue);
-			if (normalized <= 0.5) {
-				const towardWhite = normalized / 0.5;
-				const alpha = (0.52 - towardWhite * 0.42).toFixed(3);
-				return "background-color: rgba(220, 38, 38, " + alpha + ");";
-			}
-
-			const towardGreen = (normalized - 0.5) / 0.5;
-			const alpha = (0.10 + towardGreen * 0.45).toFixed(3);
-			return "background-color: rgba(0, 170, 90, " + alpha + ");";
+			const alpha = (0.08 + (Math.abs(value) - bottom) / (top - bottom) * 0.40).toFixed(3);
+			return "background-color: rgba(" + (value > 0 ? "0, 170, 90" : "220, 38, 38") + ", " + alpha + ");";
 		}
 
 		function statusClassFromValue(status) {
@@ -394,7 +421,7 @@
 				return;
 			}
 
-			dateEl.textContent = "Standings as of " + parsed.toLocaleString();
+			dateEl.textContent = "Standings as of " + parsed.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 		}
 
 		function renderOverall(teams) {
@@ -444,7 +471,7 @@
 			html += "<div class=\"table-wrap\"><table><thead><tr>";
 			html += buildSortableHeader("RK", "rank3210", "comparison");
 			html += buildSortableHeader("Real RK", "rank2210", "comparison");
-			html += "<th>Team</th>";
+			html += "<th class=\"team-col\">Team</th>";
 			html += buildSortableHeader("Standings Improvement", "standingsImprovement", "comparison");
 			html += buildSortableHeader("3-2-1-0 PTS%", "ptsPct", "comparison");
 			html += buildSortableHeader("2-2-1-0 PTS%", "ptsPct2210", "comparison");
@@ -458,13 +485,16 @@
 				const improvementStyle = getRWGCellStyleByRange(improvement, minImprovement, maxImprovement);
 				const ptsPctChange = team.ptsPctChange;
 				const ptsPctChangePrefix = ptsPctChange > 0 ? "+" : "";
-				const ptsPctChangeStyle = getRWGCellStyleByRange(ptsPctChange, minPtsPctChange, maxPtsPctChange);
+				// Every team's PTS% drops under 3-2-1-0, so this column is shaded relative to the league:
+				// the smallest drop is the strongest green and the largest drop the strongest red.
+				const midPtsPctChange = (minPtsPctChange + maxPtsPctChange) / 2;
+				const ptsPctChangeStyle = getRWGCellStyleByRange(ptsPctChange - midPtsPctChange, minPtsPctChange - midPtsPctChange, maxPtsPctChange - midPtsPctChange);
 				html += "<tr>";
 				html += "<td class=\"rank\">" + team.rank3210 + "</td>";
 				html += "<td class=\"rank\">" + team.rank2210 + "</td>";
 				html += "<td><div class=\"team-cell\">" +
 					(team.teamLogo ? "<img class=\"team-logo\" src=\"" + team.teamLogo + "\" alt=\"" + team.teamAbbrev + " logo\">" : "") +
-					"<span>" + team.teamName + " (" + team.teamAbbrev + ")</span></div></td>";
+					"<span class=\"team-name\">" + team.teamName + "</span><span class=\"team-abbr\">" + team.teamAbbrev + "</span></div></td>";
 				html += "<td style=\"" + improvementStyle + "\">" + improvementPrefix + improvement + "</td>";
 				html += "<td>" + team.ptsPct.toFixed(1) + "%</td>";
 				html += "<td>" + team.ptsPct2210.toFixed(1) + "%</td>";
@@ -486,11 +516,11 @@
 			}));
 			const byShare = (a, b) => a.otShare - b.otShare || a.teamName.localeCompare(b.teamName);
 			const table = (list) => {
-				let html = "<div class=\"table-wrap\"><table><thead><tr><th>Team</th><th>GP</th><th>OT/SO W</th><th>OT/SO L</th><th>OT/SO %</th></tr></thead><tbody>";
+				let html = "<div class=\"table-wrap\"><table><thead><tr><th class=\"team-col\">Team</th><th>GP</th><th>OT/SO W</th><th>OT/SO L</th><th>OT/SO %</th></tr></thead><tbody>";
 				list.forEach((team) => {
 					html += "<tr><td><div class=\"team-cell\">" +
 						(team.teamLogo ? "<img class=\"team-logo\" src=\"" + team.teamLogo + "\" alt=\"" + team.teamAbbrev + " logo\">" : "") +
-						"<span>" + team.teamName + " (" + team.teamAbbrev + ")</span></div></td>";
+						"<span class=\"team-name\">" + team.teamName + "</span><span class=\"team-abbr\">" + team.teamAbbrev + "</span></div></td>";
 					html += "<td>" + team.gamesPlayed + "</td><td>" + team.otSoWins + "</td><td>" + team.otSoLosses + "</td><td>" + team.otShare.toFixed(1) + "%</td></tr>";
 				});
 				return html + "</tbody></table></div>";
@@ -568,6 +598,9 @@
 
 				toggleSort(panelKey, sortKey);
 				renderAllPanels();
+				// The tables are rebuilt on sort, so put keyboard focus back on the same heading.
+				const again = document.querySelector(".tab-panel.active th[data-panel-key=\"" + panelKey + "\"][data-sort-key=\"" + sortKey + "\"] button");
+				if (again) again.focus();
 			});
 
 			tableSortingBound = true;
